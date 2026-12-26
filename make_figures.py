@@ -10,7 +10,7 @@ from matplotlib.ticker import FixedFormatter, FixedLocator, NullLocator
 
 HERE = Path(__file__).resolve().parent
 NAVY, ORANGE, GREY = "#1B4F8A", "#D9660A", "#6B6B6B"
-T95 = {8: 2.365, 10: 2.262}  # t(0.975, n - 1) for n populations
+T95 = {8: 2.365, 20: 2.093}  # t(0.975, n - 1) for n populations
 
 plt.rcParams.update({
     "font.size": 12, "axes.titlesize": 12, "axes.labelsize": 12, "legend.fontsize": 11,
@@ -72,41 +72,46 @@ def figure1():
 
 def figure2():
     rows = load("lifetimes")
-    wandering = [r for r in rows if not r["scattered"]]
-    scattered = np.mean([r["k_simulated"] for r in rows if r["scattered"]])
-    steps, law, _, _ = summary(wandering, "step", lambda r: r["k_law"])
-    _, simulated, _, _ = summary(wandering, "step", lambda r: r["k_simulated"])
+    steps, simulated, _, _ = summary([r for r in rows if not r["scattered"]], "step",
+                                     lambda r: r["k_simulated"])
+    theory = [r for r in load("spectral") if r["step"]]
+    scattered = next(r for r in load("spectral") if not r["step"])["k_population"]
     fig, ax = plt.subplots(figsize=(6, 4.1))
-    ax.plot(steps, law, color=NAVY, lw=2, label="closed-form law")
-    ax.plot(steps, simulated, "o", ms=8, color=NAVY, mfc="white", mew=2, label="simulation")
-    ax.axhline(scattered, color=GREY, ls="--", lw=1.5, label="scattered luck")
+    ax.plot(steps, [r["k_population"] for r in theory], color=NAVY, lw=2,
+            label="theory, talent distribution")
+    ax.plot(steps, [r["k_sampled"] for r in theory], color=ORANGE, lw=1.8, ls="--",
+            label="theory, simulated populations")
+    ax.plot(steps, simulated, "o", ms=8, color=ORANGE, mfc="white", mew=2, label="simulation")
+    ax.axhline(scattered, color=GREY, ls=":", lw=1.8, label="independent relocation, theory")
     step_axis(ax)
     ax.set_yscale("log")
     fixed_ticks(ax.yaxis, [100, 200, 500, 1000, 2000], ["100", "200", "500", "1,000", "2,000"])
-    ax.set(ylim=(85, 2300), ylabel="Lifetimes until talent\nexplains half of success")
-    ax.annotate("original model", (2, simulated[steps.index(2.0)]), (2.5, 430), fontsize=11,
-                arrowprops=dict(arrowstyle="-", color=GREY))
+    ax.set(ylim=(85, 2300), ylabel="Careers until talent\nexplains half of variance")
     ax.legend(loc="upper right")
     save(fig, "fig2_lifetimes.png")
 
 
 def figure3():
-    rows = load("advantage")
-    fig, ax = plt.subplots(figsize=(6, 4.2))
-    ax.axhline(0, color="black", lw=1)
-    for world, color, marker, label in (("TvL-W", ORANGE, "s", "TvL-W"),
-                                        ("symmetric", NAVY, "o", "symmetric luck")):
-        steps, mean, sem, n = summary([r for r in rows if r["world"] == world], "step",
-                                      lambda r: r["luck"] - r["talent"])
-        ax.errorbar(steps, mean, yerr=T95[n] * sem, color=color, marker=marker, ms=7, lw=2,
-                    capsize=3, label=label)
-    step_axis(ax)
-    ax.set(ylim=(-0.2, 0.6),
-           ylabel="Advantage of reading luck\n(doublings of typical capital)")
-    ax.text(0.47, 0.04, "reading luck wins", color=GREY, fontsize=11)
-    ax.text(0.47, -0.07, "knowing talent wins", color=GREY, fontsize=11)
-    ax.legend(loc="upper right")
-    save(fig, "fig3_lucky_beats_talented.png")
+    rows = load("memory")
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.7), sharey=True, layout="constrained")
+    panels = (("symmetric", "retreat", "Symmetric luck:\nretreat after loss"),
+              ("TvL-W", "retreat", "TvL-W:\nretreat after loss"),
+              ("TvL", "advance", "Original model:\nadvance after gain"))
+    for ax, (world, rule, title), name in zip(axes, panels, "abc"):
+        ax.axhline(0, color="black", lw=1)
+        for order, color, marker, line, label in (
+                ("true", NAVY, "o", "-", "true order of events"),
+                ("shuffled", ORANGE, "s", "--", "shuffled order, same contacts")):
+            steps, mean, sem, n = summary([r for r in rows if r["world"] == world], "step",
+                                          lambda r: r[order][rule] - r[order]["trait"])
+            ax.errorbar(steps, mean, yerr=T95[n] * sem, color=color, marker=marker, ls=line,
+                        ms=6, lw=2, capsize=3, label=label)
+        step_axis(ax)
+        ax.set(xlabel="Step length", title=title, ylim=(-0.2, 0.55))
+        letter(ax, name, -0.12)
+    axes[0].set_ylabel("Gain over the trait rule\n(doublings)")
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2)
+    save(fig, "fig3_memory.png")
 
 
 def figure4():
