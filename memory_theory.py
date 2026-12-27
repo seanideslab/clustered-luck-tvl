@@ -30,11 +30,17 @@ def step_kernel(d, dr, r_max, n_sub=4, n_angle=720):
 
 
 class EventMemory:
-    """One event of step length d around an agent that retreats after a trigger."""
+    """One event of step length d around an agent that retreats after a trigger.
 
-    def __init__(self, d, durations, dr=0.1, r_max=None, closure="product"):
+    With returns=False an event that leaves the seeking radius never comes back.
+    """
+
+    def __init__(self, d, durations, dr=0.1, r_max=None, closure="product", returns=True):
         from scipy.sparse import csr_matrix
-        self.K = csr_matrix(step_kernel(d, dr, r_max or min(60.0, 10 + 25 * d)))
+        kernel = step_kernel(d, dr, r_max or min(60.0, 10 + 25 * d))
+        if not returns:
+            kernel[int(round(FAR / dr)):] = 0
+        self.K = csr_matrix(kernel)
         edge = np.arange(self.K.shape[0] + 1) * dr
         self.durations = np.asarray(durations)
         self.closure = closure

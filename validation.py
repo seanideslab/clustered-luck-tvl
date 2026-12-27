@@ -62,3 +62,17 @@ for world, clean, densities in (("symmetric", False, (125, 250, 500, 1000)),
         print(world, "clean" if clean else "all losses", name, "error %",
               np.sort(error).round(1).tolist())
     print("  enclosed:", int(((low < simulated) & (simulated < high)).sum()), "of", len(simulated))
+
+# Exponents of the theory with and without late returns for d <= 2.8. Without returns the best
+# duration at d = 4 is zero.
+no_returns = json.load(open("results/no_returns.json"))
+for closure in ("product", "sum"):
+    with_returns = [(c["n_events"], r["step"], c["best"]) for r in theory
+                    if r["closure"] == closure and r["step"] < 4 for c in r["curves"]
+                    if c["world"] == "symmetric" and c["best"] > 0]
+    without = [(int(n), r["step"], best) for r in no_returns if r["closure"] == closure
+               for n, best in r["best"].items() if best > 0]
+    for name, points in (("all returns", with_returns), ("no late returns", without)):
+        n, d, best_h = np.array(points).T
+        fit = scaling.scaling_fit(d, best_h, scaling.payback_time(0.6, n_events=n))
+        print("theory", closure, name, len(points), {k: round(v, 3) for k, v in fit.items()})

@@ -56,6 +56,30 @@ def talent_bands(job):
                 share_passive=float((best == PASSIVE).mean()), rules=out)
 
 
+def encounter_mix(job):
+    """Good and bad encounters of low-talent agents while seeking, under constant seeking and under
+    a nine-step retreat (symmetric model, d = 2, careers of Table 6 or the fresh ones)."""
+    p, fresh = job
+    talent, traits = make_population((5000 if fresh else 100) + p, False)
+    low = talent < BANDS[0]
+    counts = {}
+    for name, h in (("seek", 0), ("retreat 9", 9)):
+        good = bad = seeking = 0
+        for i in range(30):
+            contacts = memory.record_contacts(np.random.default_rng([21 if fresh else 11, p, i]),
+                                              step_length=2.0)
+            step, agent, is_good, _, _ = contacts
+            exposure = memory.play(contacts, talent, traits, True,
+                                   timed_retreat(np.full(len(talent), SEEK), h))[1]
+            met = low[agent] & (exposure[step, agent] == SEEK)
+            good += int((met & is_good).sum())
+            bad += int((met & ~is_good).sum())
+            seeking += int((exposure[:, low] == SEEK).sum())
+        counts[name] = dict(good=good, bad=bad, steps_seeking=seeking)
+    return dict(population=p, fresh=fresh, mean_talent=float(talent[low].mean()),
+                n_low=int(low.sum()), steps=int(low.sum()) * 30 * memory.N_STEPS, **counts)
+
+
 def two_speeds(job):
     """Growth against response duration when good and bad events move at different speeds."""
     good, bad, n_steps, p, n_careers = job

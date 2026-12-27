@@ -63,6 +63,8 @@ OPENBLAS_NUM_THREADS=1 python radial_check.py
 | `scaling_theory.json` | Figure 4 and Table 5, theory |
 | `scaling_summary.json` | Offset, exponents, collapse measures and the prediction at 125 events |
 | `talent_bands.json` | Table 6 and Figure 5a: rules by talent, hybrid rule, spread of outcomes |
+| `encounter_mix.json` | Section 4.7: good and bad encounters of low-talent agents while seeking |
+| `no_returns.json` | Section 4.5: theory when events that leave never come back |
 | `two_speeds.json` | Figure 5b: good and bad events with different step lengths |
 | `fresh_durations.json` | Section 4.5: chosen durations in 20 populations not used before |
 | `reversals.json` | Section 5 and Figure 6b: insight regression and original radial estimates |

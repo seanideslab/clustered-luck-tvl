@@ -1,8 +1,8 @@
 """Run the simulations behind the paper and write results/*.json.
 
 Usage: python experiments.py [variance_law lifetimes spectral streaks exposure memory insight
-                              scaling scaling_summary scaling_theory
-                              talent_bands two_speeds fresh_durations reversals
+                              scaling scaling_summary scaling_theory no_returns
+                              talent_bands encounter_mix two_speeds fresh_durations reversals
                               champion]
 With no names, every experiment runs. Seeds are fixed, so the output is reproducible.
 """
@@ -199,6 +199,22 @@ def scaling_theory(job):
     return dict(step=step_length, closure=closure, durations=durations, curves=curves)
 
 
+def no_returns(job):
+    """The renewal theory of the symmetric model without late returns, on the same four populations."""
+    step_length, closure = job
+    durations = [0] + sorted({int(round(h)) for h in np.geomspace(1, 640, 50)})
+    memory_of_events = memory_theory.EventMemory(step_length, durations, dr=0.1,
+                                                 r_max=2 * step_length + 5, closure=closure,
+                                                 returns=False)
+    talent = np.concatenate([make_population(100 + p, False)[0] for p in range(4)])
+    traits = np.concatenate([make_population(100 + p, False)[1] for p in range(4)], axis=1)
+    best = {}
+    for n_events in (125, 250, 500, 1000):
+        gain = memory_theory.growth_curve(memory_of_events, talent, traits, True, n_events)
+        best[n_events] = scaling.best_duration(durations, gain, 3)
+    return dict(step=step_length, closure=closure, best=best)
+
+
 EXPERIMENTS = {
     "variance_law": (variance_law,
                      [(n, s, False) for n in (125, 500, 2000, 8000) for s in (0.5, 2.0, 8.0)]
@@ -218,8 +234,10 @@ EXPERIMENTS = {
     "scaling_summary": (scaling_summary, [None]),
     "scaling_theory": (scaling_theory, [(s, c) for s in SCALING_STEPS[:-1]
                                         for c in ("product", "sum")]),
+    "no_returns": (no_returns, [(s, c) for s in SCALING_STEPS[:-1] for c in ("product", "sum")]),
     "talent_bands": (extra.talent_bands, [(w, s, p, 30) for w in ("symmetric", "TvL-W")
                                           for s in (0.5, 2.0) for p in range(20)]),
+    "encounter_mix": (extra.encounter_mix, [(p, f) for f in (False, True) for p in range(20)]),
     "two_speeds": (extra.two_speeds, [(g, b, n, p, c) for g, b in
                                       ((0.5, 0.5), (0.5, 4.0), (4.0, 0.5), (4.0, 4.0))
                                       for n, c in ((80, 30), (640, 15)) for p in range(20)]),

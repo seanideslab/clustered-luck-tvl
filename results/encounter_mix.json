@@ -1,0 +1,682 @@
+[
+ {
+  "population": 0,
+  "fresh": false,
+  "mean_talent": 0.45002762132641183,
+  "n_low": 152,
+  "steps": 364800,
+  "seek": {
+   "good": 28369,
+   "bad": 28292,
+   "steps_seeking": 364800
+  },
+  "retreat 9": {
+   "good": 23974,
+   "bad": 13166,
+   "steps_seeking": 304465
+  }
+ },
+ {
+  "population": 1,
+  "fresh": false,
+  "mean_talent": 0.4477349132050652,
+  "n_low": 193,
+  "steps": 463200,
+  "seek": {
+   "good": 36460,
+   "bad": 36258,
+   "steps_seeking": 463200
+  },
+  "retreat 9": {
+   "good": 30582,
+   "bad": 16812,
+   "steps_seeking": 385885
+  }
+ },
+ {
+  "population": 2,
+  "fresh": false,
+  "mean_talent": 0.44500192629198804,
+  "n_low": 174,
+  "steps": 417600,
+  "seek": {
+   "good": 32862,
+   "bad": 32642,
+   "steps_seeking": 417600
+  },
+  "retreat 9": {
+   "good": 27778,
+   "bad": 15053,
+   "steps_seeking": 348444
+  }
+ },
+ {
+  "population": 3,
+  "fresh": false,
+  "mean_talent": 0.4522519568506199,
+  "n_low": 153,
+  "steps": 367200,
+  "seek": {
+   "good": 28918,
+   "bad": 27627,
+   "steps_seeking": 367200
+  },
+  "retreat 9": {
+   "good": 24350,
+   "bad": 12973,
+   "steps_seeking": 308656
+  }
+ },
+ {
+  "population": 4,
+  "fresh": false,
+  "mean_talent": 0.44285530573266474,
+  "n_low": 162,
+  "steps": 388800,
+  "seek": {
+   "good": 30032,
+   "bad": 30447,
+   "steps_seeking": 388800
+  },
+  "retreat 9": {
+   "good": 25165,
+   "bad": 14126,
+   "steps_seeking": 323699
+  }
+ },
+ {
+  "population": 5,
+  "fresh": false,
+  "mean_talent": 0.4432154157483194,
+  "n_low": 139,
+  "steps": 333600,
+  "seek": {
+   "good": 25818,
+   "bad": 26061,
+   "steps_seeking": 333600
+  },
+  "retreat 9": {
+   "good": 21883,
+   "bad": 11944,
+   "steps_seeking": 277855
+  }
+ },
+ {
+  "population": 6,
+  "fresh": false,
+  "mean_talent": 0.4471569800735488,
+  "n_low": 152,
+  "steps": 364800,
+  "seek": {
+   "good": 28418,
+   "bad": 29101,
+   "steps_seeking": 364800
+  },
+  "retreat 9": {
+   "good": 23573,
+   "bad": 13474,
+   "steps_seeking": 303488
+  }
+ },
+ {
+  "population": 7,
+  "fresh": false,
+  "mean_talent": 0.4540251193457249,
+  "n_low": 137,
+  "steps": 328800,
+  "seek": {
+   "good": 25932,
+   "bad": 26084,
+   "steps_seeking": 328800
+  },
+  "retreat 9": {
+   "good": 21873,
+   "bad": 12048,
+   "steps_seeking": 273655
+  }
+ },
+ {
+  "population": 8,
+  "fresh": false,
+  "mean_talent": 0.4510130626423078,
+  "n_low": 170,
+  "steps": 408000,
+  "seek": {
+   "good": 32422,
+   "bad": 31918,
+   "steps_seeking": 408000
+  },
+  "retreat 9": {
+   "good": 27419,
+   "bad": 14897,
+   "steps_seeking": 340101
+  }
+ },
+ {
+  "population": 9,
+  "fresh": false,
+  "mean_talent": 0.45064576557261066,
+  "n_low": 168,
+  "steps": 403200,
+  "seek": {
+   "good": 30588,
+   "bad": 31676,
+   "steps_seeking": 403200
+  },
+  "retreat 9": {
+   "good": 25631,
+   "bad": 14671,
+   "steps_seeking": 336105
+  }
+ },
+ {
+  "population": 10,
+  "fresh": false,
+  "mean_talent": 0.4479391494812972,
+  "n_low": 169,
+  "steps": 405600,
+  "seek": {
+   "good": 31513,
+   "bad": 31901,
+   "steps_seeking": 405600
+  },
+  "retreat 9": {
+   "good": 26606,
+   "bad": 14794,
+   "steps_seeking": 337564
+  }
+ },
+ {
+  "population": 11,
+  "fresh": false,
+  "mean_talent": 0.4459733883190132,
+  "n_low": 149,
+  "steps": 357600,
+  "seek": {
+   "good": 28313,
+   "bad": 28390,
+   "steps_seeking": 357600
+  },
+  "retreat 9": {
+   "good": 23917,
+   "bad": 13010,
+   "steps_seeking": 297226
+  }
+ },
+ {
+  "population": 12,
+  "fresh": false,
+  "mean_talent": 0.4429966730059424,
+  "n_low": 131,
+  "steps": 314400,
+  "seek": {
+   "good": 24875,
+   "bad": 24935,
+   "steps_seeking": 314400
+  },
+  "retreat 9": {
+   "good": 20858,
+   "bad": 11475,
+   "steps_seeking": 261888
+  }
+ },
+ {
+  "population": 13,
+  "fresh": false,
+  "mean_talent": 0.44900522204237575,
+  "n_low": 168,
+  "steps": 403200,
+  "seek": {
+   "good": 31815,
+   "bad": 31016,
+   "steps_seeking": 403200
+  },
+  "retreat 9": {
+   "good": 26799,
+   "bad": 14700,
+   "steps_seeking": 337228
+  }
+ },
+ {
+  "population": 14,
+  "fresh": false,
+  "mean_talent": 0.4496531877880051,
+  "n_low": 156,
+  "steps": 374400,
+  "seek": {
+   "good": 29352,
+   "bad": 29305,
+   "steps_seeking": 374400
+  },
+  "retreat 9": {
+   "good": 24734,
+   "bad": 13685,
+   "steps_seeking": 312638
+  }
+ },
+ {
+  "population": 15,
+  "fresh": false,
+  "mean_talent": 0.45158675500729856,
+  "n_low": 166,
+  "steps": 398400,
+  "seek": {
+   "good": 31043,
+   "bad": 31293,
+   "steps_seeking": 398400
+  },
+  "retreat 9": {
+   "good": 26215,
+   "bad": 14599,
+   "steps_seeking": 331739
+  }
+ },
+ {
+  "population": 16,
+  "fresh": false,
+  "mean_talent": 0.4456257095959305,
+  "n_low": 158,
+  "steps": 379200,
+  "seek": {
+   "good": 29690,
+   "bad": 29391,
+   "steps_seeking": 379200
+  },
+  "retreat 9": {
+   "good": 24994,
+   "bad": 13748,
+   "steps_seeking": 316931
+  }
+ },
+ {
+  "population": 17,
+  "fresh": false,
+  "mean_talent": 0.4472246067971956,
+  "n_low": 153,
+  "steps": 367200,
+  "seek": {
+   "good": 28094,
+   "bad": 29425,
+   "steps_seeking": 367200
+  },
+  "retreat 9": {
+   "good": 23553,
+   "bad": 13487,
+   "steps_seeking": 305401
+  }
+ },
+ {
+  "population": 18,
+  "fresh": false,
+  "mean_talent": 0.4470801155923721,
+  "n_low": 144,
+  "steps": 345600,
+  "seek": {
+   "good": 26067,
+   "bad": 26525,
+   "steps_seeking": 345600
+  },
+  "retreat 9": {
+   "good": 22041,
+   "bad": 12482,
+   "steps_seeking": 288711
+  }
+ },
+ {
+  "population": 19,
+  "fresh": false,
+  "mean_talent": 0.4515552126358846,
+  "n_low": 175,
+  "steps": 420000,
+  "seek": {
+   "good": 32376,
+   "bad": 32625,
+   "steps_seeking": 420000
+  },
+  "retreat 9": {
+   "good": 27422,
+   "bad": 15186,
+   "steps_seeking": 350762
+  }
+ },
+ {
+  "population": 0,
+  "fresh": true,
+  "mean_talent": 0.44535817643171044,
+  "n_low": 165,
+  "steps": 396000,
+  "seek": {
+   "good": 30318,
+   "bad": 30853,
+   "steps_seeking": 396000
+  },
+  "retreat 9": {
+   "good": 25704,
+   "bad": 14320,
+   "steps_seeking": 330346
+  }
+ },
+ {
+  "population": 1,
+  "fresh": true,
+  "mean_talent": 0.44678205663772674,
+  "n_low": 152,
+  "steps": 364800,
+  "seek": {
+   "good": 28745,
+   "bad": 27524,
+   "steps_seeking": 364800
+  },
+  "retreat 9": {
+   "good": 24313,
+   "bad": 13052,
+   "steps_seeking": 306489
+  }
+ },
+ {
+  "population": 2,
+  "fresh": true,
+  "mean_talent": 0.4487912518050518,
+  "n_low": 152,
+  "steps": 364800,
+  "seek": {
+   "good": 28375,
+   "bad": 28147,
+   "steps_seeking": 364800
+  },
+  "retreat 9": {
+   "good": 23836,
+   "bad": 13121,
+   "steps_seeking": 304519
+  }
+ },
+ {
+  "population": 3,
+  "fresh": true,
+  "mean_talent": 0.4499469403257443,
+  "n_low": 152,
+  "steps": 364800,
+  "seek": {
+   "good": 28361,
+   "bad": 28345,
+   "steps_seeking": 364800
+  },
+  "retreat 9": {
+   "good": 23822,
+   "bad": 13322,
+   "steps_seeking": 304873
+  }
+ },
+ {
+  "population": 4,
+  "fresh": true,
+  "mean_talent": 0.44702733444631615,
+  "n_low": 175,
+  "steps": 420000,
+  "seek": {
+   "good": 32656,
+   "bad": 32540,
+   "steps_seeking": 420000
+  },
+  "retreat 9": {
+   "good": 27609,
+   "bad": 15162,
+   "steps_seeking": 349699
+  }
+ },
+ {
+  "population": 5,
+  "fresh": true,
+  "mean_talent": 0.44976545962110137,
+  "n_low": 160,
+  "steps": 384000,
+  "seek": {
+   "good": 30106,
+   "bad": 30490,
+   "steps_seeking": 384000
+  },
+  "retreat 9": {
+   "good": 25313,
+   "bad": 14078,
+   "steps_seeking": 319625
+  }
+ },
+ {
+  "population": 6,
+  "fresh": true,
+  "mean_talent": 0.44533387378176803,
+  "n_low": 155,
+  "steps": 372000,
+  "seek": {
+   "good": 29358,
+   "bad": 29030,
+   "steps_seeking": 372000
+  },
+  "retreat 9": {
+   "good": 24738,
+   "bad": 13440,
+   "steps_seeking": 309963
+  }
+ },
+ {
+  "population": 7,
+  "fresh": true,
+  "mean_talent": 0.44848512963935255,
+  "n_low": 159,
+  "steps": 381600,
+  "seek": {
+   "good": 29772,
+   "bad": 29847,
+   "steps_seeking": 381600
+  },
+  "retreat 9": {
+   "good": 24962,
+   "bad": 13723,
+   "steps_seeking": 318393
+  }
+ },
+ {
+  "population": 8,
+  "fresh": true,
+  "mean_talent": 0.45152576875084055,
+  "n_low": 144,
+  "steps": 345600,
+  "seek": {
+   "good": 26542,
+   "bad": 26666,
+   "steps_seeking": 345600
+  },
+  "retreat 9": {
+   "good": 22474,
+   "bad": 12623,
+   "steps_seeking": 288833
+  }
+ },
+ {
+  "population": 9,
+  "fresh": true,
+  "mean_talent": 0.44341265480482994,
+  "n_low": 165,
+  "steps": 396000,
+  "seek": {
+   "good": 30724,
+   "bad": 30833,
+   "steps_seeking": 396000
+  },
+  "retreat 9": {
+   "good": 26203,
+   "bad": 14376,
+   "steps_seeking": 330207
+  }
+ },
+ {
+  "population": 10,
+  "fresh": true,
+  "mean_talent": 0.44578803280772894,
+  "n_low": 165,
+  "steps": 396000,
+  "seek": {
+   "good": 30604,
+   "bad": 30894,
+   "steps_seeking": 396000
+  },
+  "retreat 9": {
+   "good": 25787,
+   "bad": 14330,
+   "steps_seeking": 329575
+  }
+ },
+ {
+  "population": 11,
+  "fresh": true,
+  "mean_talent": 0.44443420194877464,
+  "n_low": 172,
+  "steps": 412800,
+  "seek": {
+   "good": 31820,
+   "bad": 31309,
+   "steps_seeking": 412800
+  },
+  "retreat 9": {
+   "good": 26972,
+   "bad": 14577,
+   "steps_seeking": 345257
+  }
+ },
+ {
+  "population": 12,
+  "fresh": true,
+  "mean_talent": 0.44988823850590903,
+  "n_low": 129,
+  "steps": 309600,
+  "seek": {
+   "good": 24109,
+   "bad": 24101,
+   "steps_seeking": 309600
+  },
+  "retreat 9": {
+   "good": 20215,
+   "bad": 11117,
+   "steps_seeking": 258493
+  }
+ },
+ {
+  "population": 13,
+  "fresh": true,
+  "mean_talent": 0.4440880169602936,
+  "n_low": 158,
+  "steps": 379200,
+  "seek": {
+   "good": 29529,
+   "bad": 29512,
+   "steps_seeking": 379200
+  },
+  "retreat 9": {
+   "good": 24798,
+   "bad": 13671,
+   "steps_seeking": 316479
+  }
+ },
+ {
+  "population": 14,
+  "fresh": true,
+  "mean_talent": 0.4500884209249954,
+  "n_low": 155,
+  "steps": 372000,
+  "seek": {
+   "good": 29119,
+   "bad": 29650,
+   "steps_seeking": 372000
+  },
+  "retreat 9": {
+   "good": 24519,
+   "bad": 13728,
+   "steps_seeking": 308637
+  }
+ },
+ {
+  "population": 15,
+  "fresh": true,
+  "mean_talent": 0.4486444074677076,
+  "n_low": 149,
+  "steps": 357600,
+  "seek": {
+   "good": 27380,
+   "bad": 27981,
+   "steps_seeking": 357600
+  },
+  "retreat 9": {
+   "good": 23148,
+   "bad": 13076,
+   "steps_seeking": 298186
+  }
+ },
+ {
+  "population": 16,
+  "fresh": true,
+  "mean_talent": 0.44682334851438965,
+  "n_low": 166,
+  "steps": 398400,
+  "seek": {
+   "good": 31465,
+   "bad": 30668,
+   "steps_seeking": 398400
+  },
+  "retreat 9": {
+   "good": 26717,
+   "bad": 14378,
+   "steps_seeking": 332712
+  }
+ },
+ {
+  "population": 17,
+  "fresh": true,
+  "mean_talent": 0.44448433139246574,
+  "n_low": 151,
+  "steps": 362400,
+  "seek": {
+   "good": 27681,
+   "bad": 28120,
+   "steps_seeking": 362400
+  },
+  "retreat 9": {
+   "good": 23224,
+   "bad": 13079,
+   "steps_seeking": 301907
+  }
+ },
+ {
+  "population": 18,
+  "fresh": true,
+  "mean_talent": 0.4466486111641809,
+  "n_low": 165,
+  "steps": 396000,
+  "seek": {
+   "good": 30904,
+   "bad": 30777,
+   "steps_seeking": 396000
+  },
+  "retreat 9": {
+   "good": 25846,
+   "bad": 14192,
+   "steps_seeking": 330793
+  }
+ },
+ {
+  "population": 19,
+  "fresh": true,
+  "mean_talent": 0.4369566632247247,
+  "n_low": 149,
+  "steps": 357600,
+  "seek": {
+   "good": 26877,
+   "bad": 27789,
+   "steps_seeking": 357600
+  },
+  "retreat 9": {
+   "good": 22450,
+   "bad": 12700,
+   "steps_seeking": 298298
+  }
+ }
+]

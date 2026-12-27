@@ -27,3 +27,7 @@ TvL-W all losses independent error % [-20.0, -16.0, -14.8, -10.7, -7.1, -5.6, -3
 TvL-W all losses exclusive error % [-9.5, -7.3, -6.7, -5.4, -2.2, 1.7, 10.4]
 TvL-W all losses geometric mean error % [-12.8, -6.9, -6.6, -6.5, -6.3, -6.1, -5.2]
   enclosed: 2 of 7
+theory product all returns 24 {'offset': 2.9, 'spread': 0.02, 'spread_without_offset': 0.16, 'alpha': 0.66, 'beta': 0.696, 'mismatch': 0.016}
+theory product no late returns 24 {'offset': 0.05, 'spread': 0.042, 'spread_without_offset': 0.044, 'alpha': 0.405, 'beta': 1.14, 'mismatch': -0.05}
+theory sum all returns 24 {'offset': 1.9, 'spread': 0.024, 'spread_without_offset': 0.085, 'alpha': 0.651, 'beta': 0.681, 'mismatch': -0.017}
+theory sum no late returns 24 {'offset': 0.0, 'spread': 0.066, 'spread_without_offset': 0.066, 'alpha': 0.361, 'beta': 1.183, 'mismatch': -0.096}
