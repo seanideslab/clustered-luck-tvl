@@ -241,9 +241,9 @@ def figure5():
     who.axhline(0, color="black", lw=1)
     who.text(0.27, 0.015, "0", ha="center", fontsize=11, color="#B35208")
     who.set(xticks=range(3), ylim=(-0.15, 1.05), xlabel="Talent T",
-            xticklabels=["T < 0.5", "0.5 to 0.7", "T > 0.7"],
-            ylabel="Gain over knowing one's talent\n(doublings)",
-            title="The least talented gain most")
+            xticklabels=["T < 0.5", "0.5 ≤ T < 0.7", "T ≥ 0.7"],
+            ylabel="Gain over the fixed rule\n(doublings)",
+            title="Gains depend on duration")
     who.legend(loc="upper right", labelspacing=0.3)
 
     rows = [r for r in load("two_speeds") if r["n_steps"] == 80]
@@ -257,7 +257,7 @@ def figure5():
     speed.axhline(0, color="black", lw=1)
     speed.set_xscale("log")
     fixed_ticks(speed.xaxis, [1, 3, 10, 30, 80], ["1", "3", "10", "30", "80"])
-    speed.set(xlabel="Response duration h (steps)", title="The threat sets the clock",
+    speed.set(xlabel="Response duration h (steps)", title="Slow setbacks prolong retreat",
               ylabel="Gain over never responding\n(doublings)")
     speed.set_ylim(-0.45, 2.45)
     speed.legend(title="step length: bad / good events", loc="upper left", ncols=2,
@@ -272,14 +272,14 @@ def figure6():
     rows, levels = load("exposure"), ["avoid", "passive", "seek"]
     exact = load("reversals")[0]
     left.plot(levels, [np.mean([r[v]["mean_capital"] for r in rows]) for v in levels], "s-",
-              color=ORANGE, lw=2, ms=8, label="average")
+              color=ORANGE, lw=2, ms=8, label="arithmetic mean")
     left.plot(levels, [2 ** np.mean([r[v]["mean_log2"] for r in rows]) for v in levels], "o-",
-              color=NAVY, lw=2, ms=8, label="typical")
+              color=NAVY, lw=2, ms=8, label="geometric mean")
     left.axhline(1, color=GREY, ls="--", lw=1.2)
     left.set_yscale("log")
     fixed_ticks(left.yaxis, [0.1, 1, 100, 1e4, 1e6], ["0.1", "1", "100", "10k", "1M"])
     left.set(xlim=(-0.3, 2.3), ylim=(0.05, 3e7), xlabel="Exposure to events",
-             ylabel="Final capital / starting capital", title="Rich on average, poor in practice")
+             ylabel="Final capital / starting capital", title="Two measures of capital")
     left.legend(loc="upper left")
     shares, mean, sem, n = summary(load("insight"), "share_good", lambda r: r["effect_per_sd"])
     right.axhline(0, color="black", lw=1)
@@ -313,8 +313,8 @@ def graphical_abstract():
             luck.scatter(step + 1, person + 1, s=52, c=color, marker=marker, lw=0,
                          label="gain" if sign == 1 else "loss")
         luck.legend(loc="upper right", ncols=2, columnspacing=0.8, handletextpad=0.1)
-        luck.set(xlim=(-1, 82), ylim=(0.2, 17), yticks=[], xticks=[1, 40, 80], ylabel="People",
-                 xlabel="Career step", title="Luck wanders and returns")
+        luck.set(xlim=(-1, 82), ylim=(0.2, 17), yticks=[], xticks=[1, 40, 80], ylabel="Agents",
+                 xlabel="Career step", title="Repeated encounters")
 
         rows = [r for r in load("scaling") if r["settings"] == "short" and r["step"] == 0.5]
         retreat = np.mean([r["gain"]["symmetric"] for r in rows], 0)[
@@ -322,12 +322,12 @@ def graphical_abstract():
         trait = np.mean([r["true"]["trait"] for r in load("memory")
                          if r["world"] == "symmetric" and r["step"] == 0.5])
         capital = 2 ** np.array([trait, retreat])
-        bars = gain.bar(["know your\ntalent", "remember\nyour last loss"], capital, 0.62,
+        bars = gain.bar(["Fixed by\ntalent", "27-step\nretreat"], capital, 0.62,
                         color=["#B8C4D1", NAVY])
-        gain.bar_label(bars, [f"\u00d7{c:.1f}" for c in capital], fontsize=22, fontweight="bold",
+        gain.bar_label(bars, [f"\u00d7{c:.2f}" for c in capital], fontsize=22, fontweight="bold",
                        padding=3)
-        gain.set(ylim=(0, 8.6), yticks=[0, 2, 4, 6, 8], ylabel="Typical capital growth",
-                 title="Memory beats talent")
+        gain.set(ylim=(0, 8.6), yticks=[0, 2, 4, 6, 8], ylabel="Geometric mean capital ratio", xlabel="Symmetric model, d = 0.5, H = 80",
+                 title=f"{capital[1]/capital[0]:.2f}-fold advantage")
 
         offset = load("scaling_summary")[0]["fit"]["offset"]
         for n_events, color, marker in zip((125, 250, 500, 1000),
@@ -341,10 +341,10 @@ def graphical_abstract():
         clock.set_yscale("log")
         for axis in (clock.xaxis, clock.yaxis):
             fixed_ticks(axis, [1, 10, 100], ["1", "10", "100"])
-        clock.set(xlabel="Payback time / diffusion time", ylabel="Best memory / diffusion time",
+        clock.set(xlabel=r"Payback time $t_p$ / $τ$", ylabel=r"Shifted duration $(h^* + 2.2)$ / $τ$",
                   title="Two clocks, one curve")
-        clock.text(0.05, 0.9, "4 densities, 7 speeds", transform=clock.transAxes, fontsize=17)
-        fig.savefig(HERE / "figures" / "graphical_abstract.png", dpi=200)
+        clock.text(0.04, 0.8, "4 densities, 7 speeds\nH = 640", transform=clock.transAxes, fontsize=17)
+        fig.savefig(HERE / "figures" / "graphical_abstract.png", dpi=300)
         plt.close(fig)
 
 

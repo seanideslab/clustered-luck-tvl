@@ -14,6 +14,24 @@ python make_figures.py     # writes figures/*.png
 
 To run one experiment, name it: `python experiments.py memory`. Seeds are fixed. The results in `results/` are the ones used in the paper, so the figures can be redrawn without running the simulations.
 
+## Manuscript checks
+
+Run from this directory. The supplied JSON files suffice for redrawing figures and checking the selected results. The original simulation dependency pins remain in requirements.txt. For the additional checks and figure revisions we used Python 3.12.16 and the separate requirements-checks.txt. Use one environment at a time.
+
+```bash
+python -m pip install -r requirements-checks.txt
+python make_figures.py
+python validation.py
+python risk_check.py
+OPENBLAS_NUM_THREADS=1 python radial_check.py
+```
+
+- Tables 6 and 7 use risk_populations.csv and risk_contrasts.csv. For each of 20 populations the script replays 1,000 agents over 30 careers on common paths at d = 2 and H = 80. It checks every mean and population SD against talent_bands.json. The fresh_risk files repeat the trait and nine-step rules with the independent population and path seeds in fresh_durations.json. Each of the 20 overall growth differences must agree with that file within 1e-9.
+- low, middle and high use cut points 0.5 and 0.7 with equality assigned to the higher band. All summaries give populations equal weight. The SD uses divisor n. Loss is L < 0, severe is L ≤ −3, unchanged is L = 0, gain is L > 0, large_gain is L ≥ 3, q05 is the fifth percentile. Rates are fractions. Multiply by 100 to obtain percentages or differences in percentage points. The unadjusted 95% t intervals use paired differences across 20 populations. These are exploratory comparisons.
+- radial_check.csv contains log2 of the expected terminal capital ratio at T = 0.6. The original solver samples directions. The angular_CDF method integrates the conditional angular distribution analytically and averages over squared initial radius by Gauss–Legendre quadrature. The points column counts directions for the former and quadrature nodes for the latter. Section 5 reports the refined angular_CDF estimates. The check varies spacing, truncation radius and quadrature order. It does not certify a numerical error bound.
+- Figure 6b uses the average expected-growth regression over eight populations. Its vertical reference is a separate 400,000-profile crossing. The graphical abstract uses 80 steps for the capital comparison and 640 for the rescaled duration panel.
+- For the other checks run python geometry.py, python check.py and python horizon.py. Some scripts overwrite the CSV outputs. Keep an untouched copy to compare runs.
+
 ## Contents
 
 | File | Purpose |
@@ -25,7 +43,7 @@ To run one experiment, name it: `python experiments.py memory`. Seeds are fixed.
 | `memory_theory.py` | Renewal theory of the best duration of a retreat, without fitted parameters. The `product` closure treats triggers by different events as independent, the `sum` closure as mutually exclusive |
 | `experiments.py` | The simulations of the baseline, the memory rules and the scaling law |
 | `extra.py` | Talent bands and hybrid rule, two event speeds, fresh populations |
-| `reversals.py` | Exact expectations of Section 5 |
+| `reversals.py` | Fixed-exposure expectations and the original radial solver for Section 5 |
 | `validation.py` | Table 5, held-out predictions (`holdout.csv`) and both closures against simulation; output in `validation.txt` |
 | `make_figures.py` | Figures 1 to 6 and the graphical abstract |
 | `geometry.py` | One-step return probabilities of Section 4.1 (`geometry.csv`) |
@@ -47,12 +65,12 @@ To run one experiment, name it: `python experiments.py memory`. Seeds are fixed.
 | `talent_bands.json` | Table 6 and Figure 5a: rules by talent, hybrid rule, spread of outcomes |
 | `two_speeds.json` | Figure 5b: good and bad events with different step lengths |
 | `fresh_durations.json` | Section 4.5: chosen durations in 20 populations not used before |
-| `reversals.json` | Section 5 and Figure 6b: exact break-even of insight and expected capital |
+| `reversals.json` | Section 5 and Figure 6b: insight regression and original radial estimates |
 | `champion.json` | Section 2, Validation |
 
 ## Settings in `scaling.json`
 
-`125`, `250`, `500` and `1000` are the numbers of events in careers of 640 steps. `short` has 500 events and 80 steps. `clean` is TvL-W with 500 events and 640 steps, where only net losses above 0.2 doublings trigger a retreat, so retry fees do not count. Duration 0 means that the agent never responds.
+`125`, `250`, `500` and `1000` are the numbers of events in careers of 640 steps. `short` has 500 events and 80 steps. `clean` is TvL-W with 500 events and 640 steps, where only net losses above 0.2 doublings trigger a retreat, so an isolated retry fee does not trigger retreat. Duration 0 means that the agent never responds.
 
 ## Units
 
