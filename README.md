@@ -2,13 +2,13 @@
 
 Code and data for the paper "Knowing when you are lucky can beat knowing how talented you are: Fluctuations and memory in the Talent versus Luck model".
 
-In the Talent versus Luck model (Pluchino, Biondo and Rapisarda, 2018, [doi:10.1142/S0219525918500145](https://doi.org/10.1142/S0219525918500145)), events wander through space and linger near the same agents, so luck arrives in streaks. This repository predicts how much that recurrence hides talent, from random-walk return probabilities, and measures when one step of memory pays.
+In the Talent versus Luck model (Pluchino, Biondo and Rapisarda, 2018, [doi:10.1142/S0219525918500145](https://doi.org/10.1142/S0219525918500145)), events wander through space and linger near the same agents, so luck arrives in streaks. This repository predicts how much that recurrence hides talent, from random-walk return probabilities, and shows how long the last loss is worth remembering: the best duration follows from the diffusion time of the events and the payback time of a loss.
 
 ## Reproduce
 
 ```
 pip install -r requirements.txt
-python experiments.py      # writes results/*.json; about 15 minutes on 4 cores
+python experiments.py      # writes results/*.json; about 40 minutes on 4 cores
 python make_figures.py     # writes figures/*.png
 ```
 
@@ -21,8 +21,13 @@ To run one experiment, name it: `python experiments.py memory`. Seeds are fixed.
 | `model.py` | The model: wandering or scattered events, symmetric luck, TvL-W traits, exposure |
 | `memory.py` | Exposure rules compared on common event paths, in true and in shuffled order |
 | `tvl_spectral_check.py` | Independent theory: Fano factor from return probabilities, checked against the 16 simulated settings |
-| `experiments.py` | Every simulation in the paper |
-| `make_figures.py` | Figures 1 to 4 |
+| `scaling.py` | Any response duration, event density and career length; payback time, collapse and exponents |
+| `memory_theory.py` | Renewal theory of the best duration of a retreat, without fitted parameters |
+| `experiments.py` | The simulations of the baseline, the memory rules and the scaling law |
+| `make_figures.py` | Figures 1 to 5 |
+| `geometry.py` | One-step return probabilities of Section 4.1 (`geometry.csv`) |
+| `replay.py`, `check.py` | Recovery cost removed, paired contrasts, convergence and variance checks (`recovery.csv`, `paired.csv`, `convergence.csv`, `variance_check.csv`); Table 3 |
+| `horizon.py` | Response durations of Table 4 (`duration.csv`, `duration_summary.csv`) |
 
 | Result | Used in |
 | --- | --- |
@@ -30,10 +35,18 @@ To run one experiment, name it: `python experiments.py memory`. Seeds are fixed.
 | `lifetimes.json` | Figure 2, simulation |
 | `spectral.json` | Table 1 and Figure 2, theory |
 | `streaks.json` | Figure 1 |
-| `exposure.json` | Figure 4a |
+| `exposure.json` | Figure 5a |
 | `memory.json` | Table 2 and Figure 3 |
-| `insight.json` | Figure 4b |
+| `insight.json` | Figure 5b |
+| `scaling.json` | Figure 4 and Table 5, simulation |
+| `scaling_theory.json` | Figure 4 and Table 5, theory |
+| `scaling_summary.json` | Offset, exponents and the prediction at 125 events |
+| `scaling_limit.json` | Local exponent far beyond the simulated densities |
 | `champion.json` | Section 2, Validation |
+
+## Settings in `scaling.json`
+
+`125`, `250`, `500` and `1000` are the numbers of events in careers of 640 steps. `short` has 500 events and 80 steps. `clean` is TvL-W with 500 events and 640 steps, where only net losses above 0.2 doublings trigger a retreat, so retry fees do not count. Duration 0 means that the agent never responds.
 
 ## Units
 

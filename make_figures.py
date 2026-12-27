@@ -1,4 +1,4 @@
-"""Draw the four figures of the paper from results/*.json into figures/."""
+"""Draw the five figures of the paper from results/*.json into figures/."""
 import json
 from pathlib import Path
 
@@ -7,6 +7,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.ticker import FixedFormatter, FixedLocator, NullLocator
+
+import scaling
 
 HERE = Path(__file__).resolve().parent
 NAVY, ORANGE, GREY = "#1B4F8A", "#D9660A", "#6B6B6B"
@@ -55,7 +57,7 @@ def save(fig, name):
 
 def figure1():
     fig, axes = plt.subplots(1, 2, figsize=(7, 3.9), sharey=True, layout="constrained")
-    titles = ("Wandering luck: streaks", "Scattered luck: single hits")
+    titles = ("Wandering luck: streaks", "Independent relocation")
     for ax, row, title, name in zip(axes, load("streaks"), titles, "ab"):
         signs = np.array(row["signs"])
         for sign, color, marker, label in ((1, NAVY, "o", "gain"), (-1, ORANGE, "x", "loss")):
@@ -84,6 +86,8 @@ def figure2():
     ax.plot(steps, simulated, "o", ms=8, color=ORANGE, mfc="white", mew=2, label="simulation")
     ax.axhline(scattered, color=GREY, ls=":", lw=1.8, label="independent relocation, theory")
     step_axis(ax)
+    ax.annotate("224", (2,224), xytext=(-23,-13),textcoords="offset points",color=NAVY)
+    ax.text(.52,108,"103",color=GREY)
     ax.set_yscale("log")
     fixed_ticks(ax.yaxis, [100, 200, 500, 1000, 2000], ["100", "200", "500", "1,000", "2,000"])
     ax.set(ylim=(85, 2300), ylabel="Careers until talent\nexplains half of variance")
@@ -101,11 +105,14 @@ def figure3():
         ax.axhline(0, color="black", lw=1)
         for order, color, marker, line, label in (
                 ("true", NAVY, "o", "-", "true order of events"),
-                ("shuffled", ORANGE, "s", "--", "shuffled order, same contacts")):
+                ("shuffled", ORANGE, "s", "--", "shuffled order")):
             steps, mean, sem, n = summary([r for r in rows if r["world"] == world], "step",
                                           lambda r: r[order][rule] - r[order]["trait"])
             ax.errorbar(steps, mean, yerr=T95[n] * sem, color=color, marker=marker, ls=line,
                         ms=6, lw=2, capsize=3, label=label)
+        limit=2.5 if world=="TvL" else 4
+        ax.axvline(limit,color=GREY,ls=":",lw=1.3)
+        ax.text(limit,.48,f" {limit}",fontsize=9,color=GREY)
         step_axis(ax)
         ax.set(xlabel="Step length", title=title, ylim=(-0.2, 0.55))
         letter(ax, name, -0.12)
@@ -114,7 +121,102 @@ def figure3():
     save(fig, "fig3_memory.png")
 
 
+def best_durations(settings, world):
+    """Best response duration at each step length, with its jackknife interval."""
+    rows = [r for r in load("scaling") if r["settings"] == settings]
+    steps = sorted({r["step"] for r in rows})
+    best = [scaling.best_duration_interval(
+        rows[0]["durations"], [r["gain"][world] for r in rows if r["step"] == s]) for s in steps]
+    return np.array(steps), np.array(best).T
+
+
+def theory_durations(world, n_events, clean=False):
+    rows = load("scaling_theory")
+    best = [next(c["best"] for c in r["curves"] if c["world"] == world
+                 and c["n_events"] == n_events and c["clean"] == clean) for r in rows]
+    return np.array([r["step"] for r in rows]), np.array(best)
+
+
+def duration_points(ax, x, best, color, marker, label, scale=1.0):
+    mid, low, high = best * scale
+    ax.errorbar(x, mid, yerr=[mid - low, high - mid], color=color, marker=marker, ls="none",
+                ms=6.5, mfc="white", mew=1.8, capsize=2, label=label)
+
+
 def figure4():
+    fig, axes = plt.subplots(2, 2, figsize=(7.4, 7.6), layout="constrained")
+    (curves, speed), (collapse, noise) = axes
+    shades = ("#0B2A4F", "#1B4F8A", "#4E86C4", "#8DB4DE")
+
+    rows = [r for r in load("scaling") if r["settings"] == "500"]
+    theory = {r["step"]: r for r in load("scaling_theory")}
+    for step, color, marker in zip((0.5, 1.0, 2.0, 4.0), shades, "osD^"):
+        h = np.array(rows[0]["durations"])
+        gain = np.mean([r["gain"]["symmetric"] for r in rows if r["step"] == step], 0) / 640
+        per_step = np.array(next(c["gain"] for c in theory[step]["curves"]
+                                 if c["world"] == "symmetric" and c["n_events"] == 500))
+        keep = (h > 0) & (h <= 200)
+        curves.plot(h[keep], 100 * (gain - gain[0])[keep], marker, color=color, ms=5.5,
+                    mfc="white", mew=1.6, label=f"{step:g}")
+        x = np.array(theory[step]["durations"])
+        keep = (x > 0) & (x <= 200)
+        curves.plot(x[keep], 100 * (per_step - per_step[0])[keep], color=color, lw=1.8)
+    curves.axhline(0, color="black", lw=1)
+    curves.set_xscale("log")
+    fixed_ticks(curves.xaxis, [1, 3, 10, 30, 100], ["1", "3", "10", "30", "100"])
+    curves.set(ylim=(-0.45, 3.3), xlabel="Response duration h (steps)", title="A best duration exists",
+               ylabel="Gain over never responding\n(doublings per 100 steps)")
+    curves.legend(title="step length d", loc="upper right", ncols=2, columnspacing=1,
+                  handletextpad=0.2)
+
+    gain_per_contact = 0.6
+    offset = load("scaling_summary")[0]["fit"]["offset"]
+    for (n_events, color, marker) in zip((125, 250, 500, 1000), shades, "osD^"):
+        steps, best = best_durations(str(n_events), "symmetric")
+        used = best[0] > 0
+        duration_points(speed, steps[used], best[:, used], color, marker, f"{n_events:,}")
+        payback = scaling.payback_time(gain_per_contact, n_events=n_events)
+        used = steps <= 4
+        size = steps[used] ** 2 / 4
+        duration_points(collapse, payback * size, best[:, used] + offset, color, marker, None, size)
+        x, y = theory_durations("symmetric", n_events)
+        speed.plot(x[y > 0], y[y > 0], color=color, lw=1.8)
+        used = x <= 4
+        collapse.plot(payback * x[used] ** 2 / 4, (y[used] + offset) * x[used] ** 2 / 4,
+                      color=color, lw=1.5)
+    for ax in (speed, noise):
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        fixed_ticks(ax.xaxis, [0.5, 1, 2, 4], ["0.5", "1", "2", "4"])
+        ax.set(xlim=(0.43, 6.5), xlabel="Step length d (patches)",
+               ylabel="Best duration h* (steps)")
+    fixed_ticks(speed.yaxis, [1, 3, 10, 30, 100], ["1", "3", "10", "30", "100"])
+    speed.set(ylim=(0.4, 130), title="Faster events, shorter memory")
+    speed.legend(title="number of events", loc="lower left", ncols=2, columnspacing=1,
+                 handletextpad=0.2)
+
+    collapse.set_xscale("log")
+    collapse.set_yscale("log")
+    fixed_ticks(collapse.xaxis, [1, 10, 100, 1000], ["1", "10", "100", "1,000"])
+    fixed_ticks(collapse.yaxis, [1, 10, 100], ["1", "10", "100"])
+    collapse.set(xlabel="$t_p\\, d^2/R^2$", ylabel="$(h^* + h_0)\\, d^2/R^2$",
+                 title="One curve after rescaling")
+
+    for settings, clean, color, marker, label in (
+            ("clean", True, NAVY, "o", "lost encounters only"),
+            ("500", False, ORANGE, "s", "retry fees count as losses")):
+        steps, best = best_durations(settings, "TvL-W")
+        duration_points(noise, steps, best, color, marker, label)
+        noise.plot(*theory_durations("TvL-W", 500, clean), color=color, lw=1.8)
+    fixed_ticks(noise.yaxis, [1, 2, 5, 10, 20, 50], ["1", "2", "5", "10", "20", "50"])
+    noise.set(ylim=(0.9, 60), title="False alarms shorten memory")
+    noise.legend(loc="upper right", handletextpad=0.2)
+    for ax, name in zip(axes.flat, "abcd"):
+        letter(ax, name, -0.2)
+    save(fig, "fig4_memory_scaling.png")
+
+
+def figure5():
     fig, (left, right) = plt.subplots(1, 2, figsize=(7, 3.8), layout="constrained")
     rows, levels = load("exposure"), ["avoid", "passive", "seek"]
     left.plot(levels, [np.mean([r[v]["mean_capital"] for r in rows]) for v in levels], "s-",
@@ -136,9 +238,9 @@ def figure4():
               ylabel="Effect of insight\n(doublings per SD)")
     letter(left, "a", -0.22)
     letter(right, "b", -0.22)
-    save(fig, "fig4_reversals.png")
+    save(fig, "fig5_reversals.png")
 
 
 if __name__ == "__main__":
-    for draw in (figure1, figure2, figure3, figure4):
+    for draw in (figure1, figure2, figure3, figure4, figure5):
         draw()

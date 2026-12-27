@@ -1,6 +1,7 @@
 """Run the simulations behind the paper and write results/*.json.
 
-Usage: python experiments.py [variance_law lifetimes spectral streaks exposure memory insight champion]
+Usage: python experiments.py [variance_law lifetimes spectral streaks exposure memory insight
+                              scaling scaling_summary scaling_theory champion]
 With no names, every experiment runs. Seeds are fixed, so the output is reproducible.
 """
 import json
@@ -13,6 +14,8 @@ from pathlib import Path
 import numpy as np
 
 import memory
+import memory_theory
+import scaling
 from model import AVOID, PASSIVE, SEEK, WORLDS, make_population, simulate_career
 
 RESULTS = Path(__file__).resolve().parent / "results"
@@ -115,6 +118,96 @@ def champion(i):
     return float(talent[rng.choice(np.flatnonzero(gains == gains.max()))])
 
 
+def scaling_curves(args):
+    """Mean gain against response duration. settings: a key of SCALING_SETTINGS."""
+    settings, step_length, p = args
+    n_events, n_steps, n_careers, worlds, min_loss = SCALING_SETTINGS[settings]
+    durations = scaling.duration_grid(n_steps)
+    gain = scaling.career_set(p, step_length, durations, n_steps=n_steps, n_events=n_events,
+                              n_careers=n_careers, worlds=worlds, min_loss=min_loss)
+    return dict(settings=settings, step=step_length, population=p, n_events=n_events,
+                n_steps=n_steps, durations=durations, gain={w: g.tolist() for w, g in gain.items()})
+
+
+# events, steps per career, careers per population, worlds, smallest loss that triggers a retreat
+SCALING_SETTINGS = {
+    "125": (125, 640, 30, ("symmetric",), 1e-9),
+    "250": (250, 640, 20, ("symmetric",), 1e-9),
+    "500": (500, 640, 15, tuple(WORLDS), 1e-9),
+    "1000": (1000, 640, 8, ("symmetric",), 1e-9),
+    "clean": (500, 640, 8, ("TvL-W",), 0.2),       # retry fees no longer count as losses
+    "short": (500, 80, 30, tuple(WORLDS), 1e-9),   # careers of the main model
+}
+SCALING_STEPS = (0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0, 5.6)
+
+
+def scaling_summary(_):
+    """Collapse and exponents from scaling.json, with bootstrap intervals over populations."""
+    rows = json.loads((RESULTS / "scaling.json").read_text())
+    cells = {}
+    for r in rows:
+        if r["settings"] in ("125", "250", "500", "1000") and r["step"] <= 4:
+            cells.setdefault((r["n_events"], r["step"]), []).append(
+                (r["durations"], r["gain"]["symmetric"]))
+    keys = sorted(cells)
+    n_events, step = np.array(keys).T
+    payback = scaling.payback_time(0.6, n_events=n_events)
+
+    def best(chosen):
+        return np.array([scaling.best_duration(
+            cells[k][0][0], np.mean([cells[k][p][1] for p in chosen], axis=0)) for k in keys])
+
+    rng = np.random.default_rng(5)
+    observed = best(range(20))
+    fit = scaling.scaling_fit(step, observed, payback)
+    draws = [scaling.scaling_fit(step, best(rng.integers(0, 20, 20)), payback)
+             for _ in range(1000)]
+    interval = {k: np.percentile([d[k] for d in draws], [2.5, 97.5]).tolist() for k in fit}
+    # Predict the sparsest setting from the other three.
+    known = n_events > 125
+    offset = scaling.scaling_fit(step[known], observed[known], payback[known])["offset"]
+    curve, _ = scaling.collapse(step[known], observed[known], payback[known], offset)
+    size = step ** 2 / 4
+    predicted = np.exp(np.polyval(curve, np.log(payback * size))) / size - offset
+    return dict(fit=fit, interval=interval, prediction=[
+        dict(n_events=int(n), step=float(s), best=float(o), predicted=float(q))
+        for n, s, o, q in zip(n_events[~known], step[~known], observed[~known], predicted[~known])])
+
+
+def scaling_theory(step_length):
+    """Renewal theory of the same curves, for the first four populations pooled."""
+    durations = [0] + sorted({int(round(h)) for h in np.geomspace(1, 640, 50)})
+    memory_of_events = memory_theory.EventMemory(
+        step_length, durations, dr=0.1 if step_length < 1 else 0.2,
+        r_max=min(120, 20 + 40 * step_length))
+    curves = []
+    for world, clean in (("symmetric", False), ("TvL-W", False), ("TvL-W", True)):
+        with_traits, symmetric = WORLDS[world]
+        pools = [make_population(100 + p, with_traits) for p in range(4)]
+        talent = np.concatenate([t for t, _ in pools])
+        traits = np.concatenate([x for _, x in pools], axis=1)
+        for n_events in (125, 250, 500, 1000):
+            gain = memory_theory.growth_curve(memory_of_events, talent, traits, symmetric,
+                                              n_events, false_alarms=not clean)
+            curves.append(dict(world=world, clean=clean, n_events=n_events, gain=gain.tolist(),
+                               best=scaling.best_duration(durations, gain, 3)))
+    return dict(step=step_length, durations=durations, curves=curves)
+
+
+def scaling_limit(step_length):
+    """Renewal theory far beyond the simulated densities: how the exponent of t_p drifts."""
+    durations = [0] + sorted({int(round(h)) for h in np.geomspace(1, 1000, 60)})
+    memory_of_events = memory_theory.EventMemory(
+        step_length, durations, dr=0.125 if step_length < 1 else 0.25,
+        r_max=min(260, 20 + 60 * step_length))
+    talent, traits = make_population(100, False)
+    n_events = [4, 8, 16, 32, 64, 125, 250, 500, 1000]
+    best = [scaling.best_duration(durations, memory_theory.growth_curve(
+        memory_of_events, talent, traits, True, n), 3) for n in n_events]
+    return dict(step=step_length, n_events=n_events, best=best,
+                payback=scaling.payback_time(0.6, n_events=np.array(n_events)).tolist())
+
+
 EXPERIMENTS = {
     "variance_law": (variance_law,
                      [(n, s, False) for n in (125, 500, 2000, 8000) for s in (0.5, 2.0, 8.0)]
@@ -129,6 +222,12 @@ EXPERIMENTS = {
                                 for s in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 8.0) for p in range(20)]),
     "insight": (insight, [(q, p) for q in (0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9)
                           for p in range(8)]),
+    "scaling": (scaling_curves, [(k, s, p) for k in SCALING_SETTINGS for s in SCALING_STEPS
+                                 for p in range(20)]),
+    "scaling_summary": (scaling_summary, [None]),
+    "scaling_theory": (scaling_theory, [0.5, 0.6, 0.7, 0.85, 1.0, 1.2, 1.4, 1.7, 2.0, 2.4, 2.8,
+                                        3.3, 4.0, 4.8, 5.6]),
+    "scaling_limit": (scaling_limit, [0.5, 1.0, 2.0, 4.0]),
     "champion": (champion, list(range(2000))),
 }
 
