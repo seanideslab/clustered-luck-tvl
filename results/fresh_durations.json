@@ -1,0 +1,682 @@
+[
+ {
+  "step": 0.5,
+  "population": 0,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.5120666666666667,
+   1.5134333333333339
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 1,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.474333333333333,
+   1.4734999999999991
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 2,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.5050333333333323,
+   1.5055333333333334
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 3,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.4642999999999995,
+   1.4650333333333332
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 4,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.5368999999999997,
+   1.5381666666666662
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 5,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.5292000000000003,
+   1.529633333333333
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 6,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.4427333333333334,
+   1.4444000000000008
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 7,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.4511000000000003,
+   1.4528000000000008
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 8,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.5228000000000002,
+   1.5234333333333332
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 9,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.4771,
+   1.4786000000000001
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 10,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.5042000000000002,
+   1.503633333333333
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 11,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.5087666666666668,
+   1.5085333333333337
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 12,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.5114000000000007,
+   1.5126333333333333
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 13,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.4546666666666663,
+   1.4542000000000002
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 14,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.4771666666666663,
+   1.4787666666666661
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 15,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.4909666666666663,
+   1.490633333333334
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 16,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.492966666666667,
+   1.495066666666666
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 17,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.4160333333333335,
+   1.4160999999999997
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 18,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.5084,
+   1.506966666666667
+  ]
+ },
+ {
+  "step": 0.5,
+  "population": 19,
+  "durations": [
+   27,
+   28
+  ],
+  "advantage": [
+   1.3973999999999993,
+   1.3974999999999982
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 0,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.1478999999999995,
+   1.1463666666666668
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 1,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.088433333333333,
+   1.0922333333333338
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 2,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.1178666666666666,
+   1.1233333333333335
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 3,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.0506,
+   1.0508666666666666
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 4,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.1250000000000007,
+   1.1236333333333335
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 5,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.0875000000000008,
+   1.090466666666667
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 6,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.0884000000000005,
+   1.0884333333333336
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 7,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.0855333333333337,
+   1.0855333333333328
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 8,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.1085000000000003,
+   1.1060999999999992
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 9,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.1063999999999992,
+   1.1079999999999994
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 10,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.116333333333333,
+   1.1189666666666676
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 11,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.1385333333333334,
+   1.136033333333334
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 12,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.1227333333333331,
+   1.1204666666666667
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 13,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.0947333333333336,
+   1.0954666666666664
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 14,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.1258333333333335,
+   1.1232333333333329
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 15,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.1406,
+   1.1420333333333335
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 16,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.0967666666666667,
+   1.0986
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 17,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.0741999999999998,
+   1.0744333333333334
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 18,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.1276,
+   1.1244999999999996
+  ]
+ },
+ {
+  "step": 1.0,
+  "population": 19,
+  "durations": [
+   17,
+   16
+  ],
+  "advantage": [
+   1.0670666666666668,
+   1.0632000000000001
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 0,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5570333333333337
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 1,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5660000000000001
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 2,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5504333333333336
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 3,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5397999999999998
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 4,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5458000000000003
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 5,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5390999999999999
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 6,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5375999999999996
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 7,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5493666666666666
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 8,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5613333333333341
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 9,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5380999999999998
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 10,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5284666666666662
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 11,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5534000000000008
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 12,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5622
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 13,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5538333333333338
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 14,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5379666666666665
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 15,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5550333333333333
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 16,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5475000000000001
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 17,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.516933333333333
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 18,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5480000000000003
+  ]
+ },
+ {
+  "step": 2.0,
+  "population": 19,
+  "durations": [
+   9
+  ],
+  "advantage": [
+   0.5118666666666669
+  ]
+ }
+]

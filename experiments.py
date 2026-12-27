@@ -1,11 +1,12 @@
 """Run the simulations behind the paper and write results/*.json.
 
 Usage: python experiments.py [variance_law lifetimes spectral streaks exposure memory insight
-                              scaling scaling_summary scaling_theory champion]
+                              scaling scaling_summary scaling_theory
+                              talent_bands two_speeds fresh_durations reversals
+                              champion]
 With no names, every experiment runs. Seeds are fixed, so the output is reproducible.
 """
 import json
-import os
 import sys
 import time
 from multiprocessing import Pool
@@ -13,8 +14,10 @@ from pathlib import Path
 
 import numpy as np
 
+import extra
 import memory
 import memory_theory
+import reversals
 import scaling
 from model import AVOID, PASSIVE, SEEK, WORLDS, make_population, simulate_career
 
@@ -105,8 +108,8 @@ def insight(job):
     gains = np.mean([simulate_career(talent, traits, np.random.default_rng([9, p, i]),
                                      fixed(PASSIVE), share_good=share_good, n_events=2000)[0]
                      for i in range(40)], axis=0)
-    design = np.column_stack([np.ones(len(talent)), talent, *traits])
-    slope = np.linalg.lstsq(design, gains, rcond=None)[0][3]
+    design = np.column_stack([np.ones(len(talent)), talent, *traits[1:]])
+    slope = np.linalg.lstsq(design, gains, rcond=None)[0][2]
     return dict(share_good=share_good, population=p, effect_per_sd=float(slope * traits[1].std()))
 
 
@@ -135,7 +138,7 @@ SCALING_SETTINGS = {
     "250": (250, 640, 20, ("symmetric",), 1e-9),
     "500": (500, 640, 15, tuple(WORLDS), 1e-9),
     "1000": (1000, 640, 8, ("symmetric",), 1e-9),
-    "clean": (500, 640, 8, ("TvL-W",), 0.2),       # retry fees no longer count as losses
+    "clean": (500, 640, 15, ("TvL-W",), 0.2),       # retry fees no longer count as losses
     "short": (500, 80, 30, tuple(WORLDS), 1e-9),   # careers of the main model
 }
 SCALING_STEPS = (0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0, 5.6)
@@ -169,17 +172,19 @@ def scaling_summary(_):
     curve, _ = scaling.collapse(step[known], observed[known], payback[known], offset)
     size = step ** 2 / 4
     predicted = np.exp(np.polyval(curve, np.log(payback * size))) / size - offset
-    return dict(fit=fit, interval=interval, prediction=[
+    measure = {str(o): scaling.collapse_measure(step, observed, payback, o, n_events)
+               for o in (0.0, fit["offset"])}
+    return dict(fit=fit, interval=interval, interpolation_measure=measure, prediction=[
         dict(n_events=int(n), step=float(s), best=float(o), predicted=float(q))
         for n, s, o, q in zip(n_events[~known], step[~known], observed[~known], predicted[~known])])
 
 
-def scaling_theory(step_length):
+def scaling_theory(job):
     """Renewal theory of the same curves, for the first four populations pooled."""
+    step_length, closure = job
     durations = [0] + sorted({int(round(h)) for h in np.geomspace(1, 640, 50)})
     memory_of_events = memory_theory.EventMemory(
-        step_length, durations, dr=0.1 if step_length < 1 else 0.2,
-        r_max=min(120, 20 + 40 * step_length))
+        step_length, durations, dr=0.1, r_max=min(120, 20 + 40 * step_length), closure=closure)
     curves = []
     for world, clean in (("symmetric", False), ("TvL-W", False), ("TvL-W", True)):
         with_traits, symmetric = WORLDS[world]
@@ -191,21 +196,7 @@ def scaling_theory(step_length):
                                               n_events, false_alarms=not clean)
             curves.append(dict(world=world, clean=clean, n_events=n_events, gain=gain.tolist(),
                                best=scaling.best_duration(durations, gain, 3)))
-    return dict(step=step_length, durations=durations, curves=curves)
-
-
-def scaling_limit(step_length):
-    """Renewal theory far beyond the simulated densities: how the exponent of t_p drifts."""
-    durations = [0] + sorted({int(round(h)) for h in np.geomspace(1, 1000, 60)})
-    memory_of_events = memory_theory.EventMemory(
-        step_length, durations, dr=0.125 if step_length < 1 else 0.25,
-        r_max=min(260, 20 + 60 * step_length))
-    talent, traits = make_population(100, False)
-    n_events = [4, 8, 16, 32, 64, 125, 250, 500, 1000]
-    best = [scaling.best_duration(durations, memory_theory.growth_curve(
-        memory_of_events, talent, traits, True, n), 3) for n in n_events]
-    return dict(step=step_length, n_events=n_events, best=best,
-                payback=scaling.payback_time(0.6, n_events=np.array(n_events)).tolist())
+    return dict(step=step_length, closure=closure, durations=durations, curves=curves)
 
 
 EXPERIMENTS = {
@@ -225,9 +216,18 @@ EXPERIMENTS = {
     "scaling": (scaling_curves, [(k, s, p) for k in SCALING_SETTINGS for s in SCALING_STEPS
                                  for p in range(20)]),
     "scaling_summary": (scaling_summary, [None]),
-    "scaling_theory": (scaling_theory, [0.5, 0.6, 0.7, 0.85, 1.0, 1.2, 1.4, 1.7, 2.0, 2.4, 2.8,
-                                        3.3, 4.0, 4.8, 5.6]),
-    "scaling_limit": (scaling_limit, [0.5, 1.0, 2.0, 4.0]),
+    "scaling_theory": (scaling_theory, [(s, c) for s in SCALING_STEPS[:-1]
+                                        for c in ("product", "sum")]),
+    "talent_bands": (extra.talent_bands, [(w, s, p, 30) for w in ("symmetric", "TvL-W")
+                                          for s in (0.5, 2.0) for p in range(20)]),
+    "two_speeds": (extra.two_speeds, [(g, b, n, p, c) for g, b in
+                                      ((0.5, 0.5), (0.5, 4.0), (4.0, 0.5), (4.0, 4.0))
+                                      for n, c in ((80, 30), (640, 15)) for p in range(20)]),
+    # Best durations of the short careers, then those of the 640-step careers.
+    "fresh_durations": (extra.fresh_durations, [(s, p, h) for s, h in
+                                                ((0.5, (27, 28)), (1.0, (17, 16)), (2.0, (9,)))
+                                                for p in range(20)]),
+    "reversals": (reversals.summary, [None]),
     "champion": (champion, list(range(2000))),
 }
 
@@ -237,7 +237,7 @@ def main(names):
     if unknown:
         sys.exit(f"Unknown experiment: {', '.join(sorted(unknown))}")
     RESULTS.mkdir(exist_ok=True)
-    with Pool(os.cpu_count()) as pool:
+    with Pool() as pool:
         for name in names or EXPERIMENTS:
             function, jobs = EXPERIMENTS[name]
             start = time.time()

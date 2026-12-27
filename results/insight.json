@@ -2,281 +2,281 @@
  {
   "share_good": 0.5,
   "population": 0,
-  "effect_per_sd": 0.4754207129631416
+  "effect_per_sd": 0.4750708477216008
  },
  {
   "share_good": 0.5,
   "population": 1,
-  "effect_per_sd": 0.4857141449940031
+  "effect_per_sd": 0.4858525109120933
  },
  {
   "share_good": 0.5,
   "population": 2,
-  "effect_per_sd": 0.500564650535375
+  "effect_per_sd": 0.5000760141300288
  },
  {
   "share_good": 0.5,
   "population": 3,
-  "effect_per_sd": 0.4831206626358845
+  "effect_per_sd": 0.48314877845414694
  },
  {
   "share_good": 0.5,
   "population": 4,
-  "effect_per_sd": 0.436934015648829
+  "effect_per_sd": 0.4370074925744879
  },
  {
   "share_good": 0.5,
   "population": 5,
-  "effect_per_sd": 0.5118275784337233
+  "effect_per_sd": 0.5118423999963632
  },
  {
   "share_good": 0.5,
   "population": 6,
-  "effect_per_sd": 0.48677710401563595
+  "effect_per_sd": 0.4867148755903255
  },
  {
   "share_good": 0.5,
   "population": 7,
-  "effect_per_sd": 0.5515733945252473
+  "effect_per_sd": 0.5515604676577687
  },
  {
   "share_good": 0.6,
   "population": 0,
-  "effect_per_sd": 0.3203726756512974
+  "effect_per_sd": 0.318572075062469
  },
  {
   "share_good": 0.6,
   "population": 1,
-  "effect_per_sd": 0.3279208896826074
+  "effect_per_sd": 0.32778571990922073
  },
  {
   "share_good": 0.6,
   "population": 2,
-  "effect_per_sd": 0.3257458667483425
+  "effect_per_sd": 0.32591982219099286
  },
  {
   "share_good": 0.6,
   "population": 3,
-  "effect_per_sd": 0.30508672927240643
+  "effect_per_sd": 0.3050286083798082
  },
  {
   "share_good": 0.6,
   "population": 4,
-  "effect_per_sd": 0.2786991312945073
+  "effect_per_sd": 0.2782661665096029
  },
  {
   "share_good": 0.6,
   "population": 5,
-  "effect_per_sd": 0.32435820651059744
+  "effect_per_sd": 0.32407349023464904
  },
  {
   "share_good": 0.6,
   "population": 6,
-  "effect_per_sd": 0.32445074152468434
+  "effect_per_sd": 0.3244473091081283
  },
  {
   "share_good": 0.6,
   "population": 7,
-  "effect_per_sd": 0.3180806424241146
+  "effect_per_sd": 0.3176978808125816
  },
  {
   "share_good": 0.7,
   "population": 0,
-  "effect_per_sd": 0.10760054305224609
+  "effect_per_sd": 0.10778686333816707
  },
  {
   "share_good": 0.7,
   "population": 1,
-  "effect_per_sd": 0.17936956923090744
+  "effect_per_sd": 0.179318577719873
  },
  {
   "share_good": 0.7,
   "population": 2,
-  "effect_per_sd": 0.11079119820340243
+  "effect_per_sd": 0.1103442124782037
  },
  {
   "share_good": 0.7,
   "population": 3,
-  "effect_per_sd": 0.14755731297333113
+  "effect_per_sd": 0.1476791408507377
  },
  {
   "share_good": 0.7,
   "population": 4,
-  "effect_per_sd": 0.1315182144255084
+  "effect_per_sd": 0.1313875711396424
  },
  {
   "share_good": 0.7,
   "population": 5,
-  "effect_per_sd": 0.15509460655209734
+  "effect_per_sd": 0.15488491377226998
  },
  {
   "share_good": 0.7,
   "population": 6,
-  "effect_per_sd": 0.1748351105002529
+  "effect_per_sd": 0.17484758863740124
  },
  {
   "share_good": 0.7,
   "population": 7,
-  "effect_per_sd": 0.1701315127684145
+  "effect_per_sd": 0.17031835550840535
  },
  {
   "share_good": 0.75,
   "population": 0,
-  "effect_per_sd": 0.06508880220683883
+  "effect_per_sd": 0.06433569250516816
  },
  {
   "share_good": 0.75,
   "population": 1,
-  "effect_per_sd": 0.05890735609439521
+  "effect_per_sd": 0.05860739465911052
  },
  {
   "share_good": 0.75,
   "population": 2,
-  "effect_per_sd": 0.06193862815074654
+  "effect_per_sd": 0.06150032008793703
  },
  {
   "share_good": 0.75,
   "population": 3,
-  "effect_per_sd": 0.028357734147719006
+  "effect_per_sd": 0.02820994857884117
  },
  {
   "share_good": 0.75,
   "population": 4,
-  "effect_per_sd": 0.03940368584274938
+  "effect_per_sd": 0.03937781779559222
  },
  {
   "share_good": 0.75,
   "population": 5,
-  "effect_per_sd": 0.0416117760114503
+  "effect_per_sd": 0.04163505694029936
  },
  {
   "share_good": 0.75,
   "population": 6,
-  "effect_per_sd": 0.06775291673023712
+  "effect_per_sd": 0.06776109064161838
  },
  {
   "share_good": 0.75,
   "population": 7,
-  "effect_per_sd": 0.06068279768013337
+  "effect_per_sd": 0.06054170707618971
  },
  {
   "share_good": 0.8,
   "population": 0,
-  "effect_per_sd": -0.04374737391990375
+  "effect_per_sd": -0.04440442566789994
  },
  {
   "share_good": 0.8,
   "population": 1,
-  "effect_per_sd": -0.01725564544655213
+  "effect_per_sd": -0.017134470384438057
  },
  {
   "share_good": 0.8,
   "population": 2,
-  "effect_per_sd": -0.03177105131158173
+  "effect_per_sd": -0.03172857142159302
  },
  {
   "share_good": 0.8,
   "population": 3,
-  "effect_per_sd": -0.03733264836622743
+  "effect_per_sd": -0.03728245002809187
  },
  {
   "share_good": 0.8,
   "population": 4,
-  "effect_per_sd": -0.07494639825517405
+  "effect_per_sd": -0.07499965524006975
  },
  {
   "share_good": 0.8,
   "population": 5,
-  "effect_per_sd": -0.02992749910169006
+  "effect_per_sd": -0.03008811690677995
  },
  {
   "share_good": 0.8,
   "population": 6,
-  "effect_per_sd": -0.01224880344978225
+  "effect_per_sd": -0.012260267520002002
  },
  {
   "share_good": 0.8,
   "population": 7,
-  "effect_per_sd": 0.004509369604616908
+  "effect_per_sd": 0.004350696358636244
  },
  {
   "share_good": 0.85,
   "population": 0,
-  "effect_per_sd": -0.1120546191472795
+  "effect_per_sd": -0.11168889114978023
  },
  {
   "share_good": 0.85,
   "population": 1,
-  "effect_per_sd": -0.12853771319612434
+  "effect_per_sd": -0.12863874886744872
  },
  {
   "share_good": 0.85,
   "population": 2,
-  "effect_per_sd": -0.1081212855033963
+  "effect_per_sd": -0.10891489244282725
  },
  {
   "share_good": 0.85,
   "population": 3,
-  "effect_per_sd": -0.11291527995679455
+  "effect_per_sd": -0.11302276960316852
  },
  {
   "share_good": 0.85,
   "population": 4,
-  "effect_per_sd": -0.12294562768627265
+  "effect_per_sd": -0.12278189624844464
  },
  {
   "share_good": 0.85,
   "population": 5,
-  "effect_per_sd": -0.1254007790336623
+  "effect_per_sd": -0.12581272622798476
  },
  {
   "share_good": 0.85,
   "population": 6,
-  "effect_per_sd": -0.12278184585201521
+  "effect_per_sd": -0.12270495920822151
  },
  {
   "share_good": 0.85,
   "population": 7,
-  "effect_per_sd": -0.12685869163836536
+  "effect_per_sd": -0.12641427383642906
  },
  {
   "share_good": 0.9,
   "population": 0,
-  "effect_per_sd": -0.2058589044917458
+  "effect_per_sd": -0.2055269829711762
  },
  {
   "share_good": 0.9,
   "population": 1,
-  "effect_per_sd": -0.19291521230754952
+  "effect_per_sd": -0.19315584578291708
  },
  {
   "share_good": 0.9,
   "population": 2,
-  "effect_per_sd": -0.2294674598305794
+  "effect_per_sd": -0.23024430749565705
  },
  {
   "share_good": 0.9,
   "population": 3,
-  "effect_per_sd": -0.19489202447742
+  "effect_per_sd": -0.19488727134430467
  },
  {
   "share_good": 0.9,
   "population": 4,
-  "effect_per_sd": -0.20345018132616777
+  "effect_per_sd": -0.20329369525273064
  },
  {
   "share_good": 0.9,
   "population": 5,
-  "effect_per_sd": -0.20192558558318008
+  "effect_per_sd": -0.20118582294946935
  },
  {
   "share_good": 0.9,
   "population": 6,
-  "effect_per_sd": -0.2151325968841395
+  "effect_per_sd": -0.21528302296967
  },
  {
   "share_good": 0.9,
   "population": 7,
-  "effect_per_sd": -0.2076349222143914
+  "effect_per_sd": -0.20835214147036976
  }
 ]

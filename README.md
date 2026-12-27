@@ -8,7 +8,7 @@ In the Talent versus Luck model (Pluchino, Biondo and Rapisarda, 2018, [doi:10.1
 
 ```
 pip install -r requirements.txt
-python experiments.py      # writes results/*.json; about 40 minutes on 4 cores
+python experiments.py      # writes results/*.json
 python make_figures.py     # writes figures/*.png
 ```
 
@@ -22,9 +22,12 @@ To run one experiment, name it: `python experiments.py memory`. Seeds are fixed.
 | `memory.py` | Exposure rules compared on common event paths, in true and in shuffled order |
 | `tvl_spectral_check.py` | Independent theory: Fano factor from return probabilities, checked against the 16 simulated settings |
 | `scaling.py` | Any response duration, event density and career length; payback time, collapse and exponents |
-| `memory_theory.py` | Renewal theory of the best duration of a retreat, without fitted parameters |
+| `memory_theory.py` | Renewal theory of the best duration of a retreat, without fitted parameters. The `product` closure treats triggers by different events as independent, the `sum` closure as mutually exclusive |
 | `experiments.py` | The simulations of the baseline, the memory rules and the scaling law |
-| `make_figures.py` | Figures 1 to 5 |
+| `extra.py` | Talent bands and hybrid rule, two event speeds, fresh populations |
+| `reversals.py` | Exact expectations of Section 5 |
+| `validation.py` | Table 5, held-out predictions (`holdout.csv`) and both closures against simulation; output in `validation.txt` |
+| `make_figures.py` | Figures 1 to 6 and the graphical abstract |
 | `geometry.py` | One-step return probabilities of Section 4.1 (`geometry.csv`) |
 | `replay.py`, `check.py` | Recovery cost removed, paired contrasts, convergence and variance checks (`recovery.csv`, `paired.csv`, `convergence.csv`, `variance_check.csv`); Table 3 |
 | `horizon.py` | Response durations of Table 4 (`duration.csv`, `duration_summary.csv`) |
@@ -35,13 +38,16 @@ To run one experiment, name it: `python experiments.py memory`. Seeds are fixed.
 | `lifetimes.json` | Figure 2, simulation |
 | `spectral.json` | Table 1 and Figure 2, theory |
 | `streaks.json` | Figure 1 |
-| `exposure.json` | Figure 5a |
+| `exposure.json` | Figure 6a |
 | `memory.json` | Table 2 and Figure 3 |
-| `insight.json` | Figure 5b |
+| `insight.json` | Figure 6b, simulation |
 | `scaling.json` | Figure 4 and Table 5, simulation |
 | `scaling_theory.json` | Figure 4 and Table 5, theory |
-| `scaling_summary.json` | Offset, exponents and the prediction at 125 events |
-| `scaling_limit.json` | Local exponent far beyond the simulated densities |
+| `scaling_summary.json` | Offset, exponents, collapse measures and the prediction at 125 events |
+| `talent_bands.json` | Table 6 and Figure 5a: rules by talent, hybrid rule, spread of outcomes |
+| `two_speeds.json` | Figure 5b: good and bad events with different step lengths |
+| `fresh_durations.json` | Section 4.5: chosen durations in 20 populations not used before |
+| `reversals.json` | Section 5 and Figure 6b: exact break-even of insight and expected capital |
 | `champion.json` | Section 2, Validation |
 
 ## Settings in `scaling.json`

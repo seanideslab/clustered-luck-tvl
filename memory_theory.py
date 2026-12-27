@@ -11,6 +11,7 @@ from model import FALSE_ALARM, RADII, RETRY_COST, SEEK, SOFT_LOSS, WORLD_SIZE
 
 NEAR, FAR = RADII[0], RADII[SEEK]
 P_GRID = np.array([0, .04, .1, .2, .35, .5, .65, .8, 1.0])   # trigger chances solved on the grid
+F_GRID = np.linspace(0, 1, 11)                               # retreat caused by other events
 
 
 def step_kernel(d, dr, r_max, n_sub=4, n_angle=720):
@@ -31,10 +32,12 @@ def step_kernel(d, dr, r_max, n_sub=4, n_angle=720):
 class EventMemory:
     """One event of step length d around an agent that retreats after a trigger."""
 
-    def __init__(self, d, durations, dr=0.1, r_max=None):
-        self.K = step_kernel(d, dr, r_max or min(60.0, 10 + 25 * d))
-        edge = np.arange(len(self.K) + 1) * dr
+    def __init__(self, d, durations, dr=0.1, r_max=None, closure="product"):
+        from scipy.sparse import csr_matrix
+        self.K = csr_matrix(step_kernel(d, dr, r_max or min(60.0, 10 + 25 * d)))
+        edge = np.arange(self.K.shape[0] + 1) * dr
         self.durations = np.asarray(durations)
+        self.closure = closure
         self.m = int(round(FAR / dr))
         self.area = np.pi * np.diff(edge[:self.m + 1] ** 2) / WORLD_SIZE ** 2
         self.near = edge[1:self.m + 1] <= NEAR + 1e-9
@@ -43,17 +46,17 @@ class EventMemory:
     def _solve(self, p):
         """Contacts per step, and chance that the last trigger is at most h steps old.
 
-        Shape: durations x (contacts, recent near triggers, recent far triggers) x (near, far
-        source). While the agent retreats, only contacts within the small radius count, and they
-        trigger again.
+        Shape: durations x F_GRID x (contacts, recent near triggers, recent far triggers). While
+        the agent retreats, only contacts within the small radius count, and they trigger again.
+        A far contact needs no recent trigger by this event and none by the others. The product
+        closure multiplies the two chances. The sum closure subtracts both risks from one.
         """
         m, K, near = self.m, self.K, self.near
-        survive = np.ones(len(K))
+        survive = np.ones(K.shape[0])
         survive[:m] -= p * near
-        b = K[:, :m].copy()                      # density one step after a trigger in cell j
+        b = K[:, :m].toarray()                   # density one step after a trigger in cell j
         alive = np.ones(m)                       # chance of no new trigger so far
         window, mass = np.zeros((m, m)), np.zeros(m)
-        source = np.column_stack([self.area * near, self.area * ~near])
         out, done = [], 0
         for h in self.durations:
             while done < h:
@@ -62,18 +65,27 @@ class EventMemory:
                 alive = alive - ((1 - survive[:m, None]) * b[:m]).sum(0)
                 b = K @ (survive[:, None] * b)
                 done += 1
-            A = np.eye(m)
-            A[~near] += p * window[~near]        # far contacts happen only outside the window
-            contacts = np.linalg.solve(A, source)
-            recent = p * mass[:, None] * contacts
-            out.append([contacts.sum(0), recent[near].sum(0), recent[~near].sum(0)])
+            row = []
+            for f in F_GRID:
+                A = np.eye(m)                    # far contacts happen only outside the window
+                A[~near] += (1 - f if self.closure == "product" else 1) * p * window[~near]
+                contacts = np.linalg.solve(A, self.area * np.where(near, 1, 1 - f))
+                recent = p * mass * contacts
+                row.append([contacts.sum(), recent[near].sum(), recent[~near].sum()])
+            out.append(row)
         return np.array(out)
 
-    def at(self, p):
-        """Table interpolated at each agent's trigger chance."""
-        i = np.clip(np.searchsorted(P_GRID, p) - 1, 0, len(P_GRID) - 2)
-        w = ((p - P_GRID[i]) / (P_GRID[i + 1] - P_GRID[i]))[:, None, None, None]
-        return (1 - w) * self.table[i] + w * self.table[i + 1]
+    def at(self, p, f):
+        """Table at each agent's trigger chance p (n) and background retreat f (n x durations)."""
+        def bracket(grid, x):
+            i = np.clip(np.searchsorted(grid, x) - 1, 0, len(grid) - 2)
+            return i, (x - grid[i]) / (grid[i + 1] - grid[i])
+
+        (i, w), (j, v) = bracket(P_GRID, p), bracket(F_GRID, f)
+        i, w, k = i[:, None], w[:, None, None], np.arange(f.shape[1])
+        v = v[:, :, None]
+        return ((1 - w) * ((1 - v) * self.table[i, k, j] + v * self.table[i, k, j + 1])
+                + w * ((1 - v) * self.table[i + 1, k, j] + v * self.table[i + 1, k, j + 1]))
 
 
 def per_contact(talent, traits, symmetric):
@@ -92,17 +104,17 @@ def growth_curve(memory, talent, traits, symmetric, n_events=500, false_alarms=T
     """Expected log2 gain per step at each response duration, averaged over agents."""
     c = per_contact(talent, traits, symmetric)
     m = n_events / 2
-    bad = memory.at(c["hit"])
-    good = memory.at(c["false_alarm"] * false_alarms)
-    recent = m * (bad + good)
-    away = np.zeros(recent.shape[:2])
+    away = np.zeros((len(talent), len(memory.durations)))
     for _ in range(100):                         # fraction of time spent in retreat
-        near = recent[:, :, 1, 0] + (1 - away) * recent[:, :, 1, 1]
-        far = recent[:, :, 2, 0] + (1 - away) * recent[:, :, 2, 1]
+        bad = memory.at(c["hit"], away)
+        good = memory.at(c["false_alarm"] * false_alarms, away)
+        near, far = m * (bad + good)[:, :, 1:].transpose(2, 0, 1)
         # Far triggers never fall in another window. Near ones can.
-        away = 0.5 * away + 0.5 * (1 - (1 - np.minimum(far, 1)) * np.exp(-near))
-    contacts_bad = bad[:, :, 0, 0] + (1 - away) * bad[:, :, 0, 1]
-    contacts_good = good[:, :, 0, 0] + (1 - away) * good[:, :, 0, 1]
+        new = 1 - (1 - np.minimum(far, 1)) * np.exp(-near)
+        if np.abs(new - away).max() < 1e-7:
+            break
+        away = 0.5 * away + 0.5 * new
+    contacts_bad, contacts_good = bad[:, :, 0], good[:, :, 0]
     # A softened loss wastes the good contacts of the next step.
     wasted = 1 - np.exp(-m * contacts_bad * (c["hit"] * c["softened"])[:, None])
     next_step = np.where(memory.durations > 0, memory.area[memory.near].sum(), memory.area.sum())

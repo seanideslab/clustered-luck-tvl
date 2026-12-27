@@ -168,6 +168,21 @@ def collapse(step, best, payback, offset, degree=2):
     return curve, y - np.polyval(curve, x)
 
 
+def collapse_measure(step, best, payback, offset, n_events):
+    """Data collapse without a fitted curve: mean distance in log units between the points of one
+    density and the interpolated points of every other density, where they overlap.
+    """
+    size = np.asarray(step) ** 2 / RADII[SEEK] ** 2
+    x, y = np.log(payback * size), np.log((best + offset) * size)
+    distance = []
+    for basis in np.unique(n_events):
+        i = np.flatnonzero(n_events == basis)
+        i = i[np.argsort(x[i])]
+        j = (n_events != basis) & (x >= x[i[0]]) & (x <= x[i[-1]])
+        distance.append(np.abs(y[j] - np.interp(x[j], x[i], y[i])))
+    return float(np.concatenate(distance).mean())
+
+
 def scaling_fit(step, best, payback):
     """Offset that collapses the points, spread around the curve, and the two exponents.
 
