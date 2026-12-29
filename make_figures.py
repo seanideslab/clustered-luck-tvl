@@ -1,4 +1,4 @@
-"""Draw the six figures and the graphical abstract of the paper into figures/."""
+"""Draw the seven figures and the graphical abstract of the paper into figures/."""
 import json
 from pathlib import Path
 
@@ -131,12 +131,12 @@ def best_durations(settings, world):
 
 
 def theory_durations(world, n_events, clean=False):
-    """Step lengths, and the best durations of the product and the sum closure."""
+    """Step lengths, and the best durations of the product and the floor closure."""
     rows = load("scaling_theory")
     best = [[next(c["best"] for c in r["curves"] if c["world"] == world
                   and c["n_events"] == n_events and c["clean"] == clean)
-             for r in rows if r["closure"] == closure] for closure in ("product", "sum")]
-    return np.array([r["step"] for r in rows if r["closure"] == "sum"]), np.array(best)
+             for r in rows if r["closure"] == closure] for closure in ("product", "floor")]
+    return np.array([r["step"] for r in rows if r["closure"] == "floor"]), np.array(best)
 
 
 def band(ax, x, two_curves, color):
@@ -164,11 +164,11 @@ def figure4():
         keep = (h > 0) & (h <= 200)
         curves.plot(h[keep], 100 * (gain - gain[0])[keep], marker, color=color, ms=5.5,
                     mfc="white", mew=1.6, label=f"{step:g}")
-        x = np.array(theory[step, "sum"]["durations"])
+        x = np.array(theory[step, "floor"]["durations"])
         keep = (x > 0) & (x <= 200)
         closures = [np.array(next(c["gain"] for c in theory[step, closure]["curves"]
                                   if c["world"] == "symmetric" and c["n_events"] == 500))
-                    for closure in ("product", "sum")]
+                    for closure in ("product", "floor")]
         band(curves, x[keep], [100 * (g - g[0])[keep] for g in closures], color)
     curves.axhline(0, color="black", lw=1)
     curves.set_xscale("log")
@@ -224,27 +224,66 @@ def figure4():
 
 
 def figure5():
-    """Who gains from memory, and whose speed sets its best duration."""
-    fig, (who, speed) = plt.subplots(1, 2, figsize=(7.4, 4.3), layout="constrained")
-    rows = [r for r in load("talent_bands") if r["world"] == "symmetric" and r["step"] == 2]
+    """Two checks of the clocks: a comparison free of any fit, and one clock per talent."""
+    checks = load("clock_checks")
+    fig, (lattice, people) = plt.subplots(1, 2, figsize=(7.4, 4.3), layout="constrained")
+    offset = load("scaling_summary")[0]["fit"]["offset"]
+    h = np.geomspace(1.5, 40, 200)
+    lattice.plot(h, np.log(4 + 3 * offset / h) / np.log(4), color=NAVY, lw=2,
+                 label="two clocks, $h_0 = 2.2$")
+    power = checks["plain_power"]
+    lattice.axhline(power["alpha"] + power["beta"] / 2, color=ORANGE, ls="--", lw=1.8,
+                    label="pure power law")
+    lattice.axhline(1, color=GREY, ls=":", lw=1.6)
+    lattice.text(1.6, 1.008, "slow limit", color=GREY, fontsize=11)
+    for slow, face, label in ((False, "white", "simulation"), (True, NAVY, "slower events, not fitted")):
+        rows = [r for r in checks["lattice"] if r["slow"] == slow]
+        lattice.errorbar([r["partner"] for r in rows], [r["exponent"] for r in rows],
+                         yerr=[r["half_width"] for r in rows], ls="none", marker="o", ms=7.5,
+                         color=NAVY, mfc=face, mew=1.8, capsize=2.5, label=label)
+    lattice.set_xscale("log")
+    fixed_ticks(lattice.xaxis, [2, 5, 10, 20, 40], ["2", "5", "10", "20", "40"])
+    lattice.set(xlim=(1.4, 42), ylim=(0.98, 1.6), title="Both clocks four times slower",
+                xlabel="Best duration before slowing (steps)",
+                ylabel="Local exponent of best duration")
+    lattice.legend(loc="upper right", handlelength=1.6, labelspacing=0.35)
+
+    for step, color, marker in ((0.5, "#0B2A4F", "o"), (1.0, ORANGE, "s"), (2.0, "#4E86C4", "^")):
+        rows = [r for r in checks["individuals"] if r["step"] == step]
+        talent = [r["talent"] for r in rows]
+        people.plot(talent, [r["predicted"] for r in rows], color=color, lw=2)
+        mid, low, high = np.array([r["best"] for r in rows]).T
+        people.errorbar(talent, mid, yerr=[mid - low, high - mid], ls="none", marker=marker, ms=6.5,
+                        color=color, mfc="white", mew=1.8, capsize=2.5, label=f"d = {step:g}")
+    people.set_yscale("log")
+    fixed_ticks(people.yaxis, [1, 2, 5, 10, 20, 50], ["1", "2", "5", "10", "20", "50"])
+    people.set(ylim=(1, 62), xlabel="Talent T", ylabel="Best duration h* (steps)",
+               title="Each talent has its own clock", xticks=[0.4, 0.5, 0.6, 0.7, 0.8])
+    people.legend(loc="lower left")
+    letter(lattice, "a", -0.2)
+    letter(people, "b", -0.2)
+    save(fig, "fig5_clock_checks.png")
+
+
+def figure6():
+    """Who gains from memory in either extension, and whose speed sets its best duration."""
+    fig, (symmetric, wiseman, speed) = plt.subplots(1, 3, figsize=(10.6, 4.3), layout="constrained",
+                                                    width_ratios=(1, 1, 1.25))
     bands = ("low", "middle", "high")
-    for k, (rule, color, hatch, label) in enumerate((
-            ("retreat 1", "#8DB4DE", None, "retreat, 1 step"),
-            ("retreat 9", NAVY, None, "retreat, 9 steps"),
-            ("hybrid 9", "white", "////", "own best level +\nretreat, 9 steps"))):
-        gain = np.array([[r["rules"][rule][b]["mean"] - r["rules"]["trait"][b]["mean"]
-                          for b in bands] for r in rows])
-        who.bar(np.arange(3) + 0.27 * (k - 1), gain.mean(0), 0.25, color=color, hatch=hatch,
-                edgecolor=ORANGE if hatch else color, lw=1.2, label=label,
-                yerr=T95[20] * gain.std(0, ddof=1) / 20 ** 0.5,
-                error_kw=dict(capsize=2.5, lw=1.2))
-    who.axhline(0, color="black", lw=1)
-    who.text(0.27, 0.015, "0", ha="center", fontsize=11, color="#B35208")
-    who.set(xticks=range(3), ylim=(-0.15, 1.05), xlabel="Talent T",
-            xticklabels=["T < 0.5", "0.5 ≤ T < 0.7", "T ≥ 0.7"],
-            ylabel="Gain over the fixed rule\n(doublings)",
-            title="Gains depend on duration")
-    who.legend(loc="upper right", labelspacing=0.3)
+    for ax, world, title in ((symmetric, "symmetric", "Symmetric model"), (wiseman, "TvL-W", "TvL-W")):
+        row = next(r for r in load("information") if r["world"] == world and r["step"] == 2)
+        for k, (agent, color, label) in enumerate((
+                ("memory", "#8DB4DE", f"same {row['blind_timed'][1]}-step retreat\nfor everyone"),
+                ("both", NAVY, "retreat timed\nby own traits"))):
+            gain = np.array([[p[b][agent] - p[b]["talent"] for b in bands]
+                             for p in row["populations"]])
+            ax.bar(np.arange(3) + 0.38 * (k - 0.5), gain.mean(0), 0.36, color=color, label=label,
+                   yerr=T95[20] * gain.std(0, ddof=1) / 20 ** 0.5,
+                   error_kw=dict(capsize=2.5, lw=1.2))
+        ax.set(xticks=range(3), ylim=(0, 1.12), xlabel="Talent T", title=title,
+               xticklabels=["< 0.5", "0.5–0.7", "≥ 0.7"])
+        ax.legend(loc="upper right", labelspacing=0.4)
+    symmetric.set_ylabel("Gain over the trait rule\n(doublings)")
 
     rows = [r for r in load("two_speeds") if r["n_steps"] == 80]
     h = np.array(rows[0]["durations"])
@@ -262,12 +301,12 @@ def figure5():
     speed.set_ylim(-0.45, 2.45)
     speed.legend(title="step length: bad / good events", loc="upper left", ncols=2,
                  columnspacing=1)
-    letter(who, "a", -0.2)
-    letter(speed, "b", -0.2)
-    save(fig, "fig5_who_gains.png")
+    for ax, name, dx in ((symmetric, "a", -0.2), (wiseman, "b", -0.12), (speed, "c", -0.16)):
+        letter(ax, name, dx)
+    save(fig, "fig6_who_gains.png")
 
 
-def figure6():
+def figure7():
     fig, (left, right) = plt.subplots(1, 2, figsize=(7.4, 4), layout="constrained")
     rows, levels = load("exposure"), ["avoid", "passive", "seek"]
     exact = load("reversals")[0]
@@ -294,7 +333,7 @@ def figure6():
     right.legend(loc="upper right")
     letter(left, "a", -0.2)
     letter(right, "b", -0.2)
-    save(fig, "fig6_reversals.png")
+    save(fig, "fig7_reversals.png")
 
 
 def graphical_abstract():
@@ -349,6 +388,6 @@ def graphical_abstract():
 
 
 if __name__ == "__main__":
-    for draw in (figure1, figure2, figure3, figure4, figure5, figure6,
+    for draw in (figure1, figure2, figure3, figure4, figure5, figure6, figure7,
                  graphical_abstract):
         draw()

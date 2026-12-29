@@ -55,7 +55,8 @@ class EventMemory:
         Shape: durations x F_GRID x (contacts, recent near triggers, recent far triggers). While
         the agent retreats, only contacts within the small radius count, and they trigger again.
         A far contact needs no recent trigger by this event and none by the others. The product
-        closure multiplies the two chances. The sum closure subtracts both risks from one.
+        closure multiplies the two chances. The sum closure subtracts both risks from one, which
+        can fall below zero. The floored closure is the sum closure with zero as its lowest value.
         """
         m, K, near = self.m, self.K, self.near
         survive = np.ones(K.shape[0])
@@ -75,11 +76,28 @@ class EventMemory:
             for f in F_GRID:
                 A = np.eye(m)                    # far contacts happen only outside the window
                 A[~near] += (1 - f if self.closure == "product" else 1) * p * window[~near]
-                contacts = np.linalg.solve(A, self.area * np.where(near, 1, 1 - f))
+                contacts = self._contacts(A, self.area * np.where(near, 1, 1 - f))
                 recent = p * mass * contacts
                 row.append([contacts.sum(), recent[near].sum(), recent[~near].sum()])
             out.append(row)
         return np.array(out)
+
+    def _contacts(self, A, b):
+        """Contacts in every cell. In the floored closure a cell whose two risks add up to more
+        than one has no contacts: contacts = max(0, b - (A - 1) contacts).
+        """
+        if self.closure != "floor":
+            return np.linalg.solve(A, b)
+        open_ = np.ones(self.m, bool)            # cells that may hold contacts
+        for _ in range(200):
+            x = np.zeros(self.m)
+            x[open_] = np.linalg.solve(A[np.ix_(open_, open_)], b[open_])
+            slack = b - A @ x                    # above zero: a closed cell should reopen
+            new = np.where(open_, x > 0, slack > 1e-15 * b.max())
+            if (new == open_).all():
+                return x
+            open_ = new
+        raise RuntimeError("contact balance did not converge")
 
     def at(self, p, f):
         """Table at each agent's trigger chance p (n) and background retreat f (n x durations)."""

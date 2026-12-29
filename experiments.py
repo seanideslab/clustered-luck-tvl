@@ -72,13 +72,13 @@ def lifetimes(job):
 def spectral(step):
     """Figure 2 and Table 1: Fano factor and lifetimes from return probabilities, no simulation.
 
-    k_population uses the talent distribution itself, k_sampled the four populations of
+    k_population uses the talent distribution itself, k_sampled the 20 populations of
     `lifetimes`. Step 0 stands for scattered events.
     """
     from tvl_spectral_check import Q, fano, predict  # needs SciPy
     f = fano(step, 5000) if step else 1 - Q
     return dict(step=step, fano=float(f), k_population=float(predict(f, 500)[1]),
-                k_sampled=float(np.mean([predict(f, 500, 300 + p)[1] for p in range(4)])))
+                k_sampled=float(np.mean([predict(f, 500, 300 + p)[1] for p in range(20)])))
 
 
 def streaks(scattered):
@@ -220,8 +220,8 @@ EXPERIMENTS = {
                      [(n, s, False) for n in (125, 500, 2000, 8000) for s in (0.5, 2.0, 8.0)]
                      + [(n, 2.0, True) for n in (125, 500, 2000, 8000)]),
     "lifetimes": (lifetimes,
-                  [(s, False, p) for s in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 8.0) for p in range(4)]
-                  + [(2.0, True, p) for p in range(4)]),
+                  [(s, False, p) for s in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 8.0) for p in range(20)]
+                  + [(2.0, True, p) for p in range(20)]),
     "spectral": (spectral, [0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 8.0]),
     "streaks": (streaks, [False, True]),
     "exposure": (exposure, list(range(10))),
@@ -233,8 +233,8 @@ EXPERIMENTS = {
                                  for p in range(20)]),
     "scaling_summary": (scaling_summary, [None]),
     "scaling_theory": (scaling_theory, [(s, c) for s in SCALING_STEPS[:-1]
-                                        for c in ("product", "sum")]),
-    "no_returns": (no_returns, [(s, c) for s in SCALING_STEPS[:-1] for c in ("product", "sum")]),
+                                        for c in ("product", "sum", "floor")]),
+    "no_returns": (no_returns, [(s, c) for s in SCALING_STEPS[:-1] for c in ("product", "sum", "floor")]),
     "talent_bands": (extra.talent_bands, [(w, s, p, 30) for w in ("symmetric", "TvL-W")
                                           for s in (0.5, 2.0) for p in range(20)]),
     "encounter_mix": (extra.encounter_mix, [(p, f) for f in (False, True) for p in range(20)]),

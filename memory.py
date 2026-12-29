@@ -57,8 +57,11 @@ def shuffle_steps(step, agent, rng, n=1000):
     return order[agent, step]
 
 
-def play(contacts, talent, traits, symmetric, choose):
-    """Total log2 gain per agent, and the exposure chosen at each step (steps x agents)."""
+def play(contacts, talent, traits, symmetric, choose, min_loss=1e-9):
+    """Total log2 gain per agent, and the exposure chosen at each step (steps x agents).
+
+    A step counts as a loss only if capital falls by more than min_loss doublings.
+    """
     step, agent, is_good, level, draws = contacts
     n = len(talent)
     _, insight, persistence, resilience = traits
@@ -90,7 +93,7 @@ def play(contacts, talent, traits, symmetric, choose):
         recovering = np.zeros(n, bool)
         recovering[agent[c[costs_next_step[c]]]] = True
         total += change
-        last_sign = np.where(change > 1e-9, GAIN, np.where(change < -1e-9, LOSS, NEUTRAL))
+        last_sign = np.where(change > 1e-9, GAIN, np.where(change < -min_loss, LOSS, NEUTRAL))
     return total, chosen
 
 

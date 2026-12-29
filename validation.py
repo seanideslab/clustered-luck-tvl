@@ -1,4 +1,4 @@
-"""Peaks of Table 5, held-out predictions (holdout.csv) and the theory from both sides.
+"""Peaks of Table 6, held-out predictions (holdout.csv) and the theory from both sides.
 
 Run after experiments.py. Prints validation.txt.
 """
@@ -55,8 +55,8 @@ for world, clean, densities in (("symmetric", False, (125, 250, 500, 1000)),
                                 if r["step"] == d and r["closure"] == closure
                                 for c in r["curves"] if c["world"] == world
                                 and c["clean"] == clean and c["n_events"] == n)
-                           for n in densities for d in STEPS]) for closure in ("product", "sum"))
-    for name, value in (("independent", low), ("exclusive", high),
+                           for n in densities for d in STEPS]) for closure in ("product", "floor"))
+    for name, value in (("independent", low), ("exclusive with floor", high),
                         ("geometric mean", np.sqrt(low * high))):
         error = 100 * (value / simulated - 1)
         print(world, "clean" if clean else "all losses", name, "error %",
@@ -66,7 +66,7 @@ for world, clean, densities in (("symmetric", False, (125, 250, 500, 1000)),
 # Exponents of the theory with and without late returns for d <= 2.8. Without returns the best
 # duration at d = 4 is zero.
 no_returns = json.load(open("results/no_returns.json"))
-for closure in ("product", "sum"):
+for closure in ("product", "floor"):
     with_returns = [(c["n_events"], r["step"], c["best"]) for r in theory
                     if r["closure"] == closure and r["step"] < 4 for c in r["curves"]
                     if c["world"] == "symmetric" and c["best"] > 0]

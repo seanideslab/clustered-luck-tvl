@@ -9,6 +9,12 @@ In the Talent versus Luck model (Pluchino, Biondo and Rapisarda, 2018, [doi:10.1
 ```
 pip install -r requirements.txt
 python experiments.py      # writes results/*.json
+python information.py      # talent and memory on equal terms
+python slow_events.py      # events slower than any used in the fit
+python talent_clock.py     # best retreat of each talent band
+python closure_check.py    # renewal theory: probabilities and convergence
+python statistics_checks.py # standard errors, timing and surroundings, filter, career length
+python clock_checks.py     # tests of the scaling form, after the scripts above
 python make_figures.py     # writes figures/*.png
 ```
 
@@ -26,10 +32,10 @@ python risk_check.py
 OPENBLAS_NUM_THREADS=1 python radial_check.py
 ```
 
-- Tables 6 and 7 use risk_populations.csv and risk_contrasts.csv. For each of 20 populations the script replays 1,000 agents over 30 careers on common paths at d = 2 and H = 80. It checks every mean and population SD against talent_bands.json. The fresh_risk files repeat the trait and nine-step rules with the independent population and path seeds in fresh_durations.json. Each of the 20 overall growth differences must agree with that file within 1e-9.
+- Tables 8 and 9 use risk_populations.csv and risk_contrasts.csv. For each of 20 populations the script replays 1,000 agents over 30 careers on common paths at d = 2 and H = 80. It checks every mean and population SD against talent_bands.json. The fresh_risk files repeat the trait and nine-step rules with the independent population and path seeds in fresh_durations.json. Each of the 20 overall growth differences must agree with that file within 1e-9.
 - low, middle and high use cut points 0.5 and 0.7 with equality assigned to the higher band. All summaries give populations equal weight. The SD uses divisor n. Loss is L < 0, severe is L ≤ −3, unchanged is L = 0, gain is L > 0, large_gain is L ≥ 3, q05 is the fifth percentile. Rates are fractions. Multiply by 100 to obtain percentages or differences in percentage points. The unadjusted 95% t intervals use paired differences across 20 populations. These are exploratory comparisons.
 - radial_check.csv contains log2 of the expected terminal capital ratio at T = 0.6. The original solver samples directions. The angular_CDF method integrates the conditional angular distribution analytically and averages over squared initial radius by Gauss–Legendre quadrature. The points column counts directions for the former and quadrature nodes for the latter. Section 5 reports the refined angular_CDF estimates. The check varies spacing, truncation radius and quadrature order. It does not certify a numerical error bound.
-- Figure 6b uses the average expected-growth regression over eight populations. Its vertical reference is a separate 400,000-profile crossing. The graphical abstract uses 80 steps for the capital comparison and 640 for the rescaled duration panel.
+- Figure 7b uses the average expected-growth regression over eight populations. Its vertical reference is a separate 400,000-profile crossing. The graphical abstract uses 80 steps for the capital comparison and 640 for the rescaled duration panel.
 - For the other checks run python geometry.py, python check.py and python horizon.py. Some scripts overwrite the CSV outputs. Keep an untouched copy to compare runs.
 
 ## Contents
@@ -40,15 +46,19 @@ OPENBLAS_NUM_THREADS=1 python radial_check.py
 | `memory.py` | Exposure rules compared on common event paths, in true and in shuffled order |
 | `tvl_spectral_check.py` | Independent theory: Fano factor from return probabilities, checked against the 16 simulated settings |
 | `scaling.py` | Any response duration, event density and career length; payback time, collapse and exponents |
-| `memory_theory.py` | Renewal theory of the best duration of a retreat, without fitted parameters. The `product` closure treats triggers by different events as independent, the `sum` closure as mutually exclusive |
+| `memory_theory.py` | Renewal theory of the best duration of a retreat, without fitted parameters. The `product` closure treats triggers by different events as independent, the `floor` closure lets them overlap as little as probabilities allow, max(0, 1 - f - S). The older `sum` closure omits the floor and can give negative contact probabilities. It is kept for comparison |
 | `experiments.py` | The simulations of the baseline, the memory rules and the scaling law |
 | `extra.py` | Talent bands and hybrid rule, two event speeds, fresh populations |
 | `reversals.py` | Fixed-exposure expectations and the original radial solver for Section 5 |
-| `validation.py` | Table 5, held-out predictions (`holdout.csv`) and both closures against simulation; output in `validation.txt` |
-| `make_figures.py` | Figures 1 to 6 and the graphical abstract |
+| `validation.py` | Table 6, held-out predictions (`holdout.csv`) and both closures against simulation; output in `validation.txt` |
+| `information.py` | Four agents who know or do not know their traits and may or may not answer a loss (Table 7, Figure 6a and b) |
+| `slow_events.py`, `talent_clock.py`, `clock_checks.py` | Offset counterexample, restricted fits, the test without an offset and the payback time of each talent (Figure 5) |
+| `closure_check.py` | Negative values of 1 - f - S and convergence in radius and annulus width (Table 10) |
+| `statistics_checks.py` | Standard errors (Table 11), timing and surroundings (Table 2), filtered losses by talent, career length |
+| `make_figures.py` | Figures 1 to 7 and the graphical abstract |
 | `geometry.py` | One-step return probabilities of Section 4.1 (`geometry.csv`) |
-| `replay.py`, `check.py` | Recovery cost removed, paired contrasts, convergence and variance checks (`recovery.csv`, `paired.csv`, `convergence.csv`, `variance_check.csv`); Table 3 |
-| `horizon.py` | Response durations of Table 4 (`duration.csv`, `duration_summary.csv`) |
+| `replay.py`, `check.py` | Recovery cost removed, paired contrasts, convergence and variance checks (`recovery.csv`, `paired.csv`, `convergence.csv`, `variance_check.csv`); Table 4 |
+| `horizon.py` | Response durations of Table 5 (`duration.csv`, `duration_summary.csv`) |
 
 | Result | Used in |
 | --- | --- |
@@ -56,18 +66,22 @@ OPENBLAS_NUM_THREADS=1 python radial_check.py
 | `lifetimes.json` | Figure 2, simulation |
 | `spectral.json` | Table 1 and Figure 2, theory |
 | `streaks.json` | Figure 1 |
-| `exposure.json` | Figure 6a |
-| `memory.json` | Table 2 and Figure 3 |
-| `insight.json` | Figure 6b, simulation |
-| `scaling.json` | Figure 4 and Table 5, simulation |
-| `scaling_theory.json` | Figure 4 and Table 5, theory |
+| `exposure.json` | Figure 7a |
+| `memory.json` | Table 3 and Figure 3 |
+| `insight.json` | Figure 7b, simulation |
+| `scaling.json` | Figure 4 and Table 6, simulation |
+| `scaling_theory.json` | Figure 4 and Table 6, theory |
 | `scaling_summary.json` | Offset, exponents, collapse measures and the prediction at 125 events |
-| `talent_bands.json` | Table 6 and Figure 5a: rules by talent, hybrid rule, spread of outcomes |
+| `talent_bands.json` | Table 8 and Section 4.7: rules by talent, hybrid rule, spread of outcomes |
 | `encounter_mix.json` | Section 4.7: good and bad encounters of low-talent agents while seeking |
 | `no_returns.json` | Section 4.5: theory when events that leave never come back |
-| `two_speeds.json` | Figure 5b: good and bad events with different step lengths |
+| `two_speeds.json` | Figure 6c: good and bad events with different step lengths |
 | `fresh_durations.json` | Section 4.5: chosen durations in 20 populations not used before |
-| `reversals.json` | Section 5 and Figure 6b: insight regression and original radial estimates |
+| `reversals.json` | Section 5 and Figure 7b: insight regression and original radial estimates |
+| `information.json` | Table 7 and Figure 6a and b |
+| `slow_events.json`, `talent_clock.json`, `clock_checks.json` | Section 4.5, Section 4.7 and Figure 5 |
+| `closure_check.json` | Table 10 |
+| `errors.json`, `environment.json`, `filter.json`, `horizon.json` | Table 11, Table 2, Section 4.7 and Section 4.5 |
 | `champion.json` | Section 2, Validation |
 
 ## Settings in `scaling.json`

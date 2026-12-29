@@ -1,4 +1,4 @@
-"""Replicate Table 6 and paired downside checks from the same 20 population seeds."""
+"""Replicate Table 8 and paired downside checks from the same 20 population seeds."""
 import csv,json
 from multiprocessing import Pool
 import numpy as np

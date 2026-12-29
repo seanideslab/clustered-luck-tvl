@@ -32,6 +32,134 @@
   "k_law": 1617.925526803476
  },
  {
+  "step": 0.5,
+  "scattered": false,
+  "population": 4,
+  "fano": 16.896509098468734,
+  "k_simulated": 1514.5759905248588,
+  "k_law": 1516.228557375395
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 5,
+  "fano": 16.552972419981757,
+  "k_simulated": 1546.3067917229293,
+  "k_law": 1551.6517720668649
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 6,
+  "fano": 16.641313382226205,
+  "k_simulated": 1620.767717107569,
+  "k_law": 1614.7385104263928
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 7,
+  "fano": 16.60000029364197,
+  "k_simulated": 1295.445267939582,
+  "k_law": 1300.204851424054
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 8,
+  "fano": 16.555749033414934,
+  "k_simulated": 1543.305693786029,
+  "k_law": 1537.6280590992358
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 9,
+  "fano": 16.874006466956665,
+  "k_simulated": 1483.1183112520864,
+  "k_law": 1480.2317075395015
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 10,
+  "fano": 16.740162565163416,
+  "k_simulated": 1440.6694518990084,
+  "k_law": 1441.9721411572764
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 11,
+  "fano": 16.675310040955953,
+  "k_simulated": 1469.4605566456207,
+  "k_law": 1468.8988777230365
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 12,
+  "fano": 16.82090237205594,
+  "k_simulated": 1467.4183293745762,
+  "k_law": 1471.3457043077342
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 13,
+  "fano": 16.794725081786083,
+  "k_simulated": 1568.579759709166,
+  "k_law": 1562.9956950622402
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 14,
+  "fano": 16.679227407674134,
+  "k_simulated": 1493.4704582092784,
+  "k_law": 1494.2759391590728
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 15,
+  "fano": 16.81988004521279,
+  "k_simulated": 1427.7131649192822,
+  "k_law": 1421.1256319626088
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 16,
+  "fano": 16.864844142552993,
+  "k_simulated": 1463.9550816551575,
+  "k_law": 1459.6480257051417
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 17,
+  "fano": 16.682431261444876,
+  "k_simulated": 1448.351431801582,
+  "k_law": 1443.181810920157
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 18,
+  "fano": 16.72333638936503,
+  "k_simulated": 1607.905397052865,
+  "k_law": 1629.559075976646
+ },
+ {
+  "step": 0.5,
+  "scattered": false,
+  "population": 19,
+  "fano": 16.72436969106163,
+  "k_simulated": 1498.582987154708,
+  "k_law": 1496.2218844726067
+ },
+ {
   "step": 1.0,
   "scattered": false,
   "population": 0,
@@ -62,6 +190,134 @@
   "fano": 6.593764209685937,
   "k_simulated": 619.409079094553,
   "k_law": 618.8795647919155
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 4,
+  "fano": 6.55812967350488,
+  "k_simulated": 606.0130688146756,
+  "k_law": 606.2713219053511
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 5,
+  "fano": 6.519884524831042,
+  "k_simulated": 614.5981695646749,
+  "k_law": 615.4038611422191
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 6,
+  "fano": 6.559101408518465,
+  "k_simulated": 616.8435056794359,
+  "k_law": 618.8971274575077
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 7,
+  "fano": 6.563258433350464,
+  "k_simulated": 525.8572186460526,
+  "k_law": 525.6788096738906
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 8,
+  "fano": 6.6345490580562565,
+  "k_simulated": 601.5038012271548,
+  "k_law": 605.9967214596436
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 9,
+  "fano": 6.545396681986482,
+  "k_simulated": 581.6052254170866,
+  "k_law": 579.3008897640287
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 10,
+  "fano": 6.52613548960185,
+  "k_simulated": 559.0998125711659,
+  "k_law": 559.3729275666665
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 11,
+  "fano": 6.583478508029767,
+  "k_simulated": 594.7530569527962,
+  "k_law": 595.2950959342168
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 12,
+  "fano": 6.573945598969084,
+  "k_simulated": 588.6795925753137,
+  "k_law": 586.7770637402388
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 13,
+  "fano": 6.61533458150098,
+  "k_simulated": 626.6383266268948,
+  "k_law": 625.0062014759835
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 14,
+  "fano": 6.583366062404087,
+  "k_simulated": 607.7717236871895,
+  "k_law": 610.9762550819194
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 15,
+  "fano": 6.5226044025035215,
+  "k_simulated": 554.6015135043824,
+  "k_law": 557.2603249201028
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 16,
+  "fano": 6.5982185717026365,
+  "k_simulated": 556.4034772170521,
+  "k_law": 558.2913215559199
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 17,
+  "fano": 6.555705907652264,
+  "k_simulated": 595.8207048477577,
+  "k_law": 594.8493444338776
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 18,
+  "fano": 6.603569696335686,
+  "k_simulated": 631.4309380443714,
+  "k_law": 633.3479063558314
+ },
+ {
+  "step": 1.0,
+  "scattered": false,
+  "population": 19,
+  "fano": 6.51282884566983,
+  "k_simulated": 584.4878335987189,
+  "k_law": 584.2262397868154
  },
  {
   "step": 1.5,
@@ -96,6 +352,134 @@
   "k_law": 359.91186698729933
  },
  {
+  "step": 1.5,
+  "scattered": false,
+  "population": 4,
+  "fano": 3.594602755712722,
+  "k_simulated": 339.8919653910792,
+  "k_law": 339.1157417428788
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 5,
+  "fano": 3.5915380430701105,
+  "k_simulated": 340.5936286042502,
+  "k_law": 341.7118660461255
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 6,
+  "fano": 3.5888348809434367,
+  "k_simulated": 355.9921426434571,
+  "k_law": 355.78124948464375
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 7,
+  "fano": 3.5846859106873286,
+  "k_simulated": 295.8857243896771,
+  "k_law": 296.1519814806784
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 8,
+  "fano": 3.611332461847077,
+  "k_simulated": 338.7446224739463,
+  "k_law": 339.4305988745898
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 9,
+  "fano": 3.597517324145552,
+  "k_simulated": 324.6893881979363,
+  "k_law": 323.59541358994306
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 10,
+  "fano": 3.586701627779446,
+  "k_simulated": 311.4801820854164,
+  "k_law": 312.8732845390459
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 11,
+  "fano": 3.6080064251543593,
+  "k_simulated": 325.2869290491417,
+  "k_law": 325.812112300503
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 12,
+  "fano": 3.615419549099684,
+  "k_simulated": 321.38514081387547,
+  "k_law": 321.97539695214783
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 13,
+  "fano": 3.613306603979307,
+  "k_simulated": 358.89459656287323,
+  "k_law": 359.6375856852063
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 14,
+  "fano": 3.611946865009176,
+  "k_simulated": 346.5183861497363,
+  "k_law": 348.07507858987174
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 15,
+  "fano": 3.6004947570980192,
+  "k_simulated": 310.11134010938036,
+  "k_law": 312.34875382429567
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 16,
+  "fano": 3.6166871310767883,
+  "k_simulated": 312.551673921607,
+  "k_law": 315.57437272209324
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 17,
+  "fano": 3.586503087539201,
+  "k_simulated": 336.04905023073115,
+  "k_law": 336.2528608485145
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 18,
+  "fano": 3.5855353951733484,
+  "k_simulated": 355.77065642905796,
+  "k_law": 356.26820226398075
+ },
+ {
+  "step": 1.5,
+  "scattered": false,
+  "population": 19,
+  "fano": 3.609558455009137,
+  "k_simulated": 323.8080315595251,
+  "k_law": 324.87148630639444
+ },
+ {
   "step": 2.0,
   "scattered": false,
   "population": 0,
@@ -126,6 +510,134 @@
   "fano": 2.391765640050785,
   "k_simulated": 242.22032704697622,
   "k_law": 242.1804733657919
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 4,
+  "fano": 2.3770236821921094,
+  "k_simulated": 228.17020353989076,
+  "k_law": 228.41725937319154
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 5,
+  "fano": 2.3905856681251136,
+  "k_simulated": 231.53448739308928,
+  "k_law": 231.22598335693195
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 6,
+  "fano": 2.3805616444090125,
+  "k_simulated": 239.33041271602667,
+  "k_law": 238.3252662403238
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 7,
+  "fano": 2.375813753451286,
+  "k_simulated": 200.12290189264795,
+  "k_law": 199.62024996875905
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 8,
+  "fano": 2.3939931339525495,
+  "k_simulated": 225.06817197773074,
+  "k_law": 225.74684766754152
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 9,
+  "fano": 2.3693051356373,
+  "k_simulated": 215.31828649623463,
+  "k_law": 215.92556596671417
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 10,
+  "fano": 2.378508318032325,
+  "k_simulated": 212.0603019171001,
+  "k_law": 212.44034620725475
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 11,
+  "fano": 2.3643507877348764,
+  "k_simulated": 219.96042891748854,
+  "k_law": 220.50603405899602
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 12,
+  "fano": 2.400178937273523,
+  "k_simulated": 221.44980522499313,
+  "k_law": 222.237892091653
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 13,
+  "fano": 2.366977594136769,
+  "k_simulated": 235.17244712952584,
+  "k_law": 235.19784184516917
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 14,
+  "fano": 2.38265863650624,
+  "k_simulated": 232.45653803721345,
+  "k_law": 232.563245507647
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 15,
+  "fano": 2.363272719358452,
+  "k_simulated": 209.41231536377953,
+  "k_law": 210.87084194130523
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 16,
+  "fano": 2.389397418550356,
+  "k_simulated": 210.176922530964,
+  "k_law": 209.74171899788413
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 17,
+  "fano": 2.3593963826416857,
+  "k_simulated": 226.50132500676395,
+  "k_law": 227.28557408318898
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 18,
+  "fano": 2.383546739893111,
+  "k_simulated": 239.0016214925562,
+  "k_law": 239.14378144858586
+ },
+ {
+  "step": 2.0,
+  "scattered": false,
+  "population": 19,
+  "fano": 2.3814226585296288,
+  "k_simulated": 219.14330012819207,
+  "k_law": 220.17334749020017
  },
  {
   "step": 3.0,
@@ -160,6 +672,134 @@
   "k_law": 172.8039148798004
  },
  {
+  "step": 3.0,
+  "scattered": false,
+  "population": 4,
+  "fano": 1.6662683976755472,
+  "k_simulated": 164.6194069942785,
+  "k_law": 164.40206254064893
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 5,
+  "fano": 1.6743785480483075,
+  "k_simulated": 167.18593716057018,
+  "k_law": 167.4057750827713
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 6,
+  "fano": 1.6711981209117153,
+  "k_simulated": 169.45175547579478,
+  "k_law": 168.7786658747242
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 7,
+  "fano": 1.669908403586395,
+  "k_simulated": 145.18390864660083,
+  "k_law": 144.49576103532618
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 8,
+  "fano": 1.6716508739608864,
+  "k_simulated": 164.45050793650375,
+  "k_law": 163.8531630760677
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 9,
+  "fano": 1.6657098897692584,
+  "k_simulated": 156.67485994183355,
+  "k_law": 157.40885814362034
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 10,
+  "fano": 1.6645243826898413,
+  "k_simulated": 151.59261417365525,
+  "k_law": 152.969123668132
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 11,
+  "fano": 1.668416129355843,
+  "k_simulated": 158.96536493603367,
+  "k_law": 159.28420183595003
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 12,
+  "fano": 1.6753160049213214,
+  "k_simulated": 159.58723061099477,
+  "k_law": 159.84036800075305
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 13,
+  "fano": 1.6613603939884318,
+  "k_simulated": 171.89903917103968,
+  "k_law": 172.36346300971368
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 14,
+  "fano": 1.667371664942511,
+  "k_simulated": 170.77364961549122,
+  "k_law": 170.5257931573035
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 15,
+  "fano": 1.6685835809445217,
+  "k_simulated": 153.80182816952615,
+  "k_law": 153.60179163515056
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 16,
+  "fano": 1.6823979120453814,
+  "k_simulated": 153.23383616516844,
+  "k_law": 154.0217605312006
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 17,
+  "fano": 1.6562173343882152,
+  "k_simulated": 163.68470186614343,
+  "k_law": 163.9492385410845
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 18,
+  "fano": 1.668129678887607,
+  "k_simulated": 172.2594408073506,
+  "k_law": 172.36987940090725
+ },
+ {
+  "step": 3.0,
+  "scattered": false,
+  "population": 19,
+  "fano": 1.6740495361041745,
+  "k_simulated": 161.3983215722276,
+  "k_law": 160.4935586786373
+ },
+ {
   "step": 4.0,
   "scattered": false,
   "population": 0,
@@ -190,6 +830,134 @@
   "fano": 1.4229573952869634,
   "k_simulated": 148.59858766117563,
   "k_law": 149.52646616182463
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 4,
+  "fano": 1.4127901735760044,
+  "k_simulated": 140.957246233488,
+  "k_law": 141.8873836984546
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 5,
+  "fano": 1.400803454964823,
+  "k_simulated": 141.2183611230623,
+  "k_law": 141.854780649425
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 6,
+  "fano": 1.4216040397523177,
+  "k_simulated": 147.20666654680488,
+  "k_law": 146.95155937087418
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 7,
+  "fano": 1.4033953077291326,
+  "k_simulated": 121.76252588262123,
+  "k_law": 122.6761935901015
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 8,
+  "fano": 1.4135769542553178,
+  "k_simulated": 140.35056877667148,
+  "k_law": 139.9769412299366
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 9,
+  "fano": 1.4093285752221252,
+  "k_simulated": 134.08151437288382,
+  "k_law": 134.5698119764971
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 10,
+  "fano": 1.4073478684338938,
+  "k_simulated": 131.9436389958772,
+  "k_law": 131.97928751590808
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 11,
+  "fano": 1.4141942049763705,
+  "k_simulated": 136.4403742282938,
+  "k_law": 136.74633168861774
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 12,
+  "fano": 1.4155553719733134,
+  "k_simulated": 137.38545750041408,
+  "k_law": 136.27975820103126
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 13,
+  "fano": 1.411306630843245,
+  "k_simulated": 149.81132209044344,
+  "k_law": 150.4973830846927
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 14,
+  "fano": 1.4123941599144567,
+  "k_simulated": 148.0559877608856,
+  "k_law": 148.04889117142645
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 15,
+  "fano": 1.4149583837771216,
+  "k_simulated": 131.15386640302313,
+  "k_law": 131.69540027521072
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 16,
+  "fano": 1.416144406555528,
+  "k_simulated": 130.6742563441426,
+  "k_law": 131.18494682220395
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 17,
+  "fano": 1.4058177125579618,
+  "k_simulated": 140.53470993029282,
+  "k_law": 140.63290875363515
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 18,
+  "fano": 1.412538806065182,
+  "k_simulated": 148.12268137652882,
+  "k_law": 148.44227770328766
+ },
+ {
+  "step": 4.0,
+  "scattered": false,
+  "population": 19,
+  "fano": 1.4100825427785684,
+  "k_simulated": 136.7426127463201,
+  "k_law": 136.94941689855446
  },
  {
   "step": 8.0,
@@ -224,6 +992,134 @@
   "k_law": 121.82981665683562
  },
  {
+  "step": 8.0,
+  "scattered": false,
+  "population": 4,
+  "fano": 1.135483128542345,
+  "k_simulated": 117.02954222265525,
+  "k_law": 116.36575014447394
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 5,
+  "fano": 1.1438222873875281,
+  "k_simulated": 118.14380687501234,
+  "k_law": 118.132940344719
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 6,
+  "fano": 1.139277719467835,
+  "k_simulated": 121.59168548064129,
+  "k_law": 121.32052702722763
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 7,
+  "fano": 1.1297736238282339,
+  "k_simulated": 101.11334558844115,
+  "k_law": 101.51817328526533
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 8,
+  "fano": 1.13474479340747,
+  "k_simulated": 116.23064822244427,
+  "k_law": 115.88565803362091
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 9,
+  "fano": 1.1346392293338445,
+  "k_simulated": 110.28688001839113,
+  "k_law": 110.6645816828651
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 10,
+  "fano": 1.1294971184112805,
+  "k_simulated": 107.36362470887848,
+  "k_law": 107.84107702797675
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 11,
+  "fano": 1.1279009992887028,
+  "k_simulated": 112.16941898566355,
+  "k_law": 112.65568280026694
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 12,
+  "fano": 1.133958889697968,
+  "k_simulated": 111.18089482829419,
+  "k_law": 111.73943633453531
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 13,
+  "fano": 1.137088096046136,
+  "k_simulated": 124.55609955572018,
+  "k_law": 124.07608676247679
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 14,
+  "fano": 1.1330723101973095,
+  "k_simulated": 120.92518208738008,
+  "k_law": 120.6355804724137
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 15,
+  "fano": 1.1310589774909476,
+  "k_simulated": 108.29525688659838,
+  "k_law": 108.3267140789943
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 16,
+  "fano": 1.1312388287259312,
+  "k_simulated": 108.85933651242182,
+  "k_law": 108.95429147528304
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 17,
+  "fano": 1.131411513555922,
+  "k_simulated": 116.42702081333549,
+  "k_law": 116.14119399913889
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 18,
+  "fano": 1.1304024540497122,
+  "k_simulated": 123.23928630698028,
+  "k_law": 122.53321287518605
+ },
+ {
+  "step": 8.0,
+  "scattered": false,
+  "population": 19,
+  "fano": 1.1289440381854154,
+  "k_simulated": 112.15111145202837,
+  "k_law": 112.14633493869587
+ },
+ {
   "step": 2.0,
   "scattered": true,
   "population": 0,
@@ -254,5 +1150,133 @@
   "fano": 1.0057656936170245,
   "k_simulated": 111.04347500192202,
   "k_law": 110.84089679193391
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 4,
+  "fano": 1.0061025769578733,
+  "k_simulated": 103.83371800440453,
+  "k_law": 103.92316383859975
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 5,
+  "fano": 1.0006636017626171,
+  "k_simulated": 106.96943099972549,
+  "k_law": 106.84561560303477
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 6,
+  "fano": 0.9950408285520926,
+  "k_simulated": 107.7084310662674,
+  "k_law": 107.87534256362828
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 7,
+  "fano": 0.9940895088123742,
+  "k_simulated": 91.61570065342926,
+  "k_law": 91.48898496894566
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 8,
+  "fano": 0.9941822656997955,
+  "k_simulated": 104.79041544126834,
+  "k_law": 104.07755597473881
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 9,
+  "fano": 0.9980266093051173,
+  "k_simulated": 99.86606202941519,
+  "k_law": 100.13489371256854
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 10,
+  "fano": 0.9989971749208877,
+  "k_simulated": 98.11178097330118,
+  "k_law": 97.84519491814557
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 11,
+  "fano": 0.9962987455763057,
+  "k_simulated": 101.53141293112495,
+  "k_law": 101.33592651342657
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 12,
+  "fano": 1.0009181969195604,
+  "k_simulated": 101.30797420822245,
+  "k_law": 101.4369759877924
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 13,
+  "fano": 1.0049772091695122,
+  "k_simulated": 110.79666577493659,
+  "k_law": 110.82454171593204
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 14,
+  "fano": 0.9984530150918771,
+  "k_simulated": 107.33427592999358,
+  "k_law": 107.7407069030886
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 15,
+  "fano": 0.9996906794754232,
+  "k_simulated": 96.74192739999062,
+  "k_law": 97.09622237654973
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 16,
+  "fano": 1.0026789065486965,
+  "k_simulated": 96.8963108934964,
+  "k_law": 97.31252929646676
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 17,
+  "fano": 1.0003423363127584,
+  "k_simulated": 102.67983512561524,
+  "k_law": 103.16355346420234
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 18,
+  "fano": 1.0014712547171318,
+  "k_simulated": 109.94796746622912,
+  "k_law": 109.85285120552935
+ },
+ {
+  "step": 2.0,
+  "scattered": true,
+  "population": 19,
+  "fano": 0.9990867542686205,
+  "k_simulated": 101.10019052606789,
+  "k_law": 101.4150786907957
  }
 ]

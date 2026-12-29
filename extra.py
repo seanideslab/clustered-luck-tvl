@@ -58,7 +58,7 @@ def talent_bands(job):
 
 def encounter_mix(job):
     """Good and bad encounters of low-talent agents while seeking, under constant seeking and under
-    a nine-step retreat (symmetric model, d = 2, careers of Table 6 or the fresh ones)."""
+    a nine-step retreat (symmetric model, d = 2, careers of Table 8 or the fresh ones)."""
     p, fresh = job
     talent, traits = make_population((5000 if fresh else 100) + p, False)
     low = talent < BANDS[0]
