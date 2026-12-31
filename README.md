@@ -10,6 +10,8 @@ In the Talent versus Luck model (Pluchino, Biondo and Rapisarda, 2018, [doi:10.1
 pip install -r requirements.txt
 python experiments.py      # writes results/*.json
 python information.py      # talent and memory on equal terms
+python information_models.py # larger menus and other models for the informed agent
+python kernel_check.py    # Appendix A by direct simulation of walks
 python slow_events.py      # events slower than any used in the fit
 python talent_clock.py     # best retreat of each talent band
 python closure_check.py    # renewal theory: probabilities and convergence
@@ -52,6 +54,8 @@ OPENBLAS_NUM_THREADS=1 python radial_check.py
 | `reversals.py` | Fixed-exposure expectations and the original radial solver for Section 5 |
 | `validation.py` | Table 6, held-out predictions (`holdout.csv`) and both closures against simulation; output in `validation.txt` |
 | `information.py` | Four agents who know or do not know their traits and may or may not answer a loss (Table 7, Figure 6a and b) |
+| `information_models.py` | The value of talent with 19, 53 and 73 rules and three models of the gains (Table 12) |
+| `kernel_check.py` | Return kernel and trigger age of Appendix A against simulated walks |
 | `slow_events.py`, `talent_clock.py`, `clock_checks.py` | Offset counterexample, restricted fits, the test without an offset and the payback time of each talent (Figure 5) |
 | `closure_check.py` | Negative values of 1 - f - S and convergence in radius and annulus width (Table 10) |
 | `statistics_checks.py` | Standard errors (Table 11), timing and surroundings (Table 2), filtered losses by talent, career length |
