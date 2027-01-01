@@ -15,6 +15,8 @@ python kernel_check.py    # Appendix A by direct simulation of walks
 python slow_events.py      # events slower than any used in the fit
 python talent_clock.py     # best retreat of each talent band
 python closure_check.py    # renewal theory: probabilities and convergence
+python statistics_remainder.py # remainder of Table 2
+python growth_rate.py       # growth rates of Section 5
 python statistics_checks.py # standard errors, timing and surroundings, filter, career length
 python clock_checks.py     # tests of the scaling form, after the scripts above
 python make_figures.py     # writes figures/*.png
@@ -59,6 +61,8 @@ OPENBLAS_NUM_THREADS=1 python radial_check.py
 | `slow_events.py`, `talent_clock.py`, `clock_checks.py` | Offset counterexample, restricted fits, the test without an offset and the payback time of each talent (Figure 5) |
 | `closure_check.py` | Negative values of 1 - f - S and convergence in radius and annulus width (Table 10) |
 | `statistics_checks.py` | Standard errors (Table 11), timing and surroundings (Table 2), filtered losses by talent, career length |
+| `statistics_remainder.py` | Remainder of Table 2 split by talent, and with the recovery cost removed (Section 4.2) |
+| `growth_rate.py` | Largest growth rate of expected capital for one good event, by radius (Section 5) |
 | `make_figures.py` | Figures 1 to 7 and the graphical abstract |
 | `geometry.py` | One-step return probabilities of Section 4.1 (`geometry.csv`) |
 | `replay.py`, `check.py` | Recovery cost removed, paired contrasts, convergence and variance checks (`recovery.csv`, `paired.csv`, `convergence.csv`, `variance_check.csv`); Table 4 |
@@ -85,6 +89,7 @@ OPENBLAS_NUM_THREADS=1 python radial_check.py
 | `information.json` | Table 7 and Figure 6a and b |
 | `slow_events.json`, `talent_clock.json`, `clock_checks.json` | Section 4.5, Section 4.7 and Figure 5 |
 | `closure_check.json` | Table 10 |
+| `remainder.json`, `growth_rate.json` | Section 4.2 and Section 5 |
 | `errors.json`, `environment.json`, `filter.json`, `horizon.json` | Table 11, Table 2, Section 4.7 and Section 4.5 |
 | `champion.json` | Section 2, Validation |
 

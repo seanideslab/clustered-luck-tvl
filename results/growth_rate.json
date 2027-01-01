@@ -1,0 +1,50 @@
+[
+ {
+  "radius": 0.5,
+  "growth": 1.0000156773945048,
+  "80-step factor": 1.0012549685440664,
+  "80 ln growth": 0.0012541817292595668,
+  "growth, annuli 1/16": 1.0000156805502698,
+  "growth, world of radius 60": 1.0000520835373035
+ },
+ {
+  "radius": 1.0,
+  "growth": 1.0003973230011591,
+  "80-step factor": 1.032289888312573,
+  "80 ln growth": 0.03177952714217228,
+  "growth, annuli 1/16": 1.000399151658199,
+  "growth, world of radius 60": 1.00062411963963
+ },
+ {
+  "radius": 1.25,
+  "growth": 1.004757694600142,
+  "80-step factor": 1.461864978819886,
+  "80 ln growth": 0.37971300331434876,
+  "growth, annuli 1/16": 1.0047748108532217,
+  "growth, world of radius 60": 1.0047663370976172
+ },
+ {
+  "radius": 1.5,
+  "growth": 1.0192380494047986,
+  "80-step factor": 4.592511400840517,
+  "80 ln growth": 1.5244270205951929,
+  "growth, annuli 1/16": 1.019281155239256,
+  "growth, world of radius 60": 1.0192380570454929
+ },
+ {
+  "radius": 1.75,
+  "growth": 1.043698770889857,
+  "80-step factor": 30.62060461216506,
+  "80 ln growth": 3.421673135696419,
+  "growth, annuli 1/16": 1.0437635657876592,
+  "growth, world of radius 60": 1.0436987708940104
+ },
+ {
+  "radius": 2.0,
+  "growth": 1.074812903555769,
+  "80-step factor": 321.09218361488894,
+  "80 ln growth": 5.7717282582731455,
+  "growth, annuli 1/16": 1.0748869174105102,
+  "growth, world of radius 60": 1.0748129035557694
+ }
+]
